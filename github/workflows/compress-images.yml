@@ -1,0 +1,43 @@
+name: Автоматично компресиране на снимки
+
+# Стартира се при push, засягащ снимки в images/, и позволява ръчно
+# стартиране от таб "Actions" в GitHub.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'images/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compress-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Изтегляне на хранилището
+        uses: actions/checkout@v4
+
+      - name: Настройка на Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Инсталиране на sharp
+        run: npm install sharp --no-audit --no-fund
+
+      - name: Компресиране на снимките
+        run: node scripts/compress-images.js
+
+      - name: Commit на компресираните снимки (ако има промени)
+        run: |
+          git config user.name "geopeace-bot"
+          git config user.email "actions@github.com"
+          git add images/
+          if git diff --cached --quiet; then
+            echo "Няма компресирани снимки за commit."
+          else
+            git commit -m "chore: автоматично компресирани снимки за по-бързо зареждане"
+            git push
+          fi

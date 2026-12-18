@@ -1,0 +1,41 @@
+name: Автоматично обновяване на posts.json
+
+# Стартира се при всеки push към главния клон, ако е засегнат HTML файл,
+# и позволява и ръчно стартиране от таб "Actions" в GitHub.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+  workflow_dispatch:
+
+# Нужни права, за да може Action-ът да прави commit обратно в хранилището
+permissions:
+  contents: write
+
+jobs:
+  update-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Изтегляне на хранилището
+        uses: actions/checkout@v4
+
+      - name: Настройка на Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Сканиране и обновяване на posts.json и posts-data.js
+        run: node scripts/generate-posts.js
+
+      - name: Commit на промените (ако има нови статии)
+        run: |
+          git config user.name "geopeace-bot"
+          git config user.email "actions@github.com"
+          git add posts.json posts-data.js
+          if git diff --cached --quiet; then
+            echo "Няма промени - пропускам commit."
+          else
+            git commit -m "chore: автоматично добавени нови публикации в posts.json / posts-data.js"
+            git push
+          fi
