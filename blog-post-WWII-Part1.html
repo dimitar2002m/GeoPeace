@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пътят към Втората световна война (Част 1) - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--red);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .next-part-box {
+            margin: 40px 0 10px;
+            padding: 24px 28px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--red);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .next-part-box .label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+
+        .next-part-box h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .next-part-box p { margin-bottom: 0; font-size: 15px; }
+
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+
+        .toc-list a .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--red);
+            opacity: 0.5;
+            font-weight: 700;
+            min-width: 22px;
+        }
+
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--red);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .ornament {
+            text-align: center;
+            color: var(--red);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--red);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-wwii-part-1">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/WWII-Part1-banner.jpg" alt="Пътят към Втората световна война">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Пътят към Втората световна война: Как мирът роди нова война (Част 1)</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>16 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>9 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">На 11 ноември 1918 г. оръдията в Европа замлъкват. Първата световна война &ndash; най-кървавият конфликт, който светът е виждал дотогава &ndash; приключва. Хора по цял свят я наричат "войната, която ще сложи край на всички войни". Само двайсетина години по-късно избухва конфликт, който ще се окаже още по-разрушителен. Как се стига дотам? Отговорът започва не през 1939 г., а още в мига, в който е подписан мирният договор, който трябвало да сложи ред след Първата световна война.</p>
+
+            <h3 id="versail" data-i18n="t3">Версайският договор: мир, който пося нова война</h3>
+
+            <p data-i18n="t4">През <strong>1919 г.</strong>, в Огледалната зала на Версайския дворец, победителите от войната &ndash; преди всичко Франция, Великобритания и САЩ &ndash; налагат на победена Германия условията на мира. Договорът е строг: Германия губи територии, всичките си колонии и почти цялата си военна мощ &ndash; армията ѝ е ограничена до само 100 000 души, без танкове, без бойна авиация, без подводници. Тя е принудена да плаща огромни репарации на победителите за нанесените щети от войната.</p>
+
+            <p data-i18n="t5">Най-болезнена за германците обаче се оказва не икономическата тежест, а една единствена клауза &ndash; чл. 231, известна като <strong>"клаузата за вината"</strong>. С нея Германия официално приема, че единствено тя носи отговорност за избухването на войната. За милиони германци, които не се чувстват победени на бойното поле (войната приключва с примирие, не с окупация на Германия), договорът изглежда не като справедлив мир, а като унизителен диктат, наложен насила. Това усещане за несправедливост ще се превърне в едно от най-мощните оръжия в ръцете на бъдещите екстремисти.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="ikonomika" data-i18n="t6">Икономическата катастрофа на Германия</h3>
+
+            <p data-i18n="t7">Тежестта на репарациите бързо съсипва германската икономика. През <strong>1923 г.</strong> страната изпада в хиперинфлация с невиждани мащаби &ndash; цените се удвояват на всеки няколко дни, хората пренасят надниците си с колички, а една самун хляб може да струва милиарди марки. Спестяванията на цели поколения се изпаряват за месеци.</p>
+
+            <p data-i18n="t8">След временно стабилизиране на икономиката през втората половина на 20-те години, идва нов удар &ndash; <strong>Голямата депресия от 1929 г.</strong>, световна финансова криза, която опустошава и без друго крехката германска икономика. Безработицата скача до над 6 милиона души. Отчаяни, гладни и разочаровани от демократичните партии, които не успяват да предложат решение, все повече германци започват да търсят силен лидер, обещаващ ред и национално достойнство на всяка цена.</p>
+
+            <h3 id="hitler" data-i18n="t9">Идването на Хитлер на власт</h3>
+
+            <p data-i18n="t10"><strong>Адолф Хитлер</strong> и неговата партия &ndash; НСДАП &ndash; умело използват този климат на страх и унижение. Той обещава да скъса с "срамния" Версайски договор, да върне работните места и да възроди националната гордост на Германия. От незначителна партия на политическите крайности, НСДАП израства до най-голямата политическа сила в страната.</p>
+
+            <p data-i18n="t11">На <strong>30 януари 1933 г.</strong> президентът Хинденбург назначава Хитлер за германски канцлер. Само месец по-късно, използвайки пожара в сградата на Райхстага като повод, той прокарва закони, които на практика унищожават демокрацията &ndash; т.нар. "Закон за пълномощията" му дава право да управлява без парламента. След смъртта на Хинденбург през 1934 г. Хитлер обединява длъжностите на канцлер и президент и се провъзгласява за <strong>Фюрер</strong> &ndash; абсолютен владетел на Германия.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="reynska-oblast" data-i18n="t12">Демилитаризацията на Рейнската област</h3>
+
+            <p data-i18n="t13">Версайският договор превръща Рейнската област &ndash; ивица германска територия по границата с Франция &ndash; в демилитаризирана зона, забранена за германски войски, за да служи като буфер за сигурността на Франция. През <strong>март 1936 г.</strong> Хитлер решава да провери докъде се простира търпението на победителите &ndash; изпраща германски войски в зоната, в открито нарушение на договора.</p>
+
+            <p data-i18n="t14">Франция и Великобритания, изтощени от спомена за предишната война и неуверени в собствената си военна готовност, не предприемат нищо. Този пръв успешен риск убеждава Хитлер, че Западът няма да му се противопостави &ndash; урок, който той ще прилага отново и отново през следващите години.</p>
+
+            <h3 id="anshlus" data-i18n="t15">Аншлус: Германия присъединява Австрия</h3>
+
+            <p data-i18n="t16">През <strong>март 1938 г.</strong> Хитлер осъществява отдавнашна своя цел &ndash; обединението на Германия и родната му Австрия, изрично забранено от следвоенните договори. Под натиск и заплаха от военна намеса, австрийското правителство отстъпва, а германски войски влизат в страната посред всеобщо ликуване на голяма част от австрийското население. Аншлусът минава без нито един изстрел &ndash; и отново без реакция от страна на Великобритания и Франция.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="myunhen" data-i18n="t17">Мюнхенската конференция и политиката на отстъпки</h3>
+
+            <p data-i18n="t18">Следващата цел на Хитлер е Судетската област &ndash; част от Чехословакия, населена предимно с етнически германци. За да предотвратят нова война, лидерите на Великобритания, Франция, Германия и Италия се събират през <strong>септември 1938 г.</strong> в Мюнхен. Чехословашки представител дори не е допуснат в залата, докато решават съдбата на неговата собствена страна.</p>
+
+            <p data-i18n="t19">Британският министър-председател Невил Чембърлейн се завръща от Мюнхен с обещание от Хитлер, че това е последното му териториално искане в Европа, и обявява, че е донесъл "мир за нашето време". Само шест месеца по-късно, през март 1939 г., Хитлер нарушава и това обещание, като окупира остатъка от Чехословакия &ndash; доказателство, че политиката на отстъпки единствено разпалва апетита на агресора, вместо да го възпира.</p>
+
+            <h3 id="molotov-ribentrop" data-i18n="t20">Пактът Молотов &ndash; Рибентроп</h3>
+
+            <p data-i18n="t21">На <strong>23 август 1939 г.</strong> светът е шокиран от новина, която изглежда невъзможна &ndash; нацистка Германия и комунистическият Съветски съюз, два непримирими идеологически врага, подписват пакт за ненападение. Договорът, наречен на имената на външните министри на двете страни &ndash; Молотов и Рибентроп &ndash; съдържа таен протокол, с който двете сили си поделят Източна Европа на сфери на влияние, включително и бъдещата съдба на Полша.</p>
+
+            <p data-i18n="t22">За Хитлер този пакт е решаващ ход &ndash; той елиминира риска от война на два фронта и му развързва ръцете да атакува Полша, без да се страхува от съветска намеса.</p>
+
+            <figure>
+                <img src="./images/posts/Карикатура на съюза между Хитлер и Сталин.jpg" alt="Карикатура на съюза Молотов-Рибентроп">
+                <figcaption data-i18n="t5">Карикатура на съюза между Сталин и Хитлер (Молотов-Рибентроп)</figcaption>
+            </figure>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="polsha" data-i18n="t23">Инсценировката в Полша</h3>
+
+            <p data-i18n="t24">За да оправдае нахлуването пред собствения си народ и пред света, германското ръководство организира провокация, известна като <strong>Гливицкия инцидент</strong>. На 31 август 1939 г. немски есесовци, преоблечени като полски войници, инсценират нападение над германска радиостанция в граничния град Гливице, оставяйки убит затворник, облечен като "нападател", за доказателство. На следващата сутрин, <strong>1 септември 1939 г.</strong>, германското радио и печат представят случката като полска агресия &ndash; и същия ден германските войски нахлуват в Полша. Това е денят, който историците приемат за начало на Втората световна война в Европа.</p>
+
+            <div class="next-part-box">
+                <div class="label">Следва</div>
+                <h4>Част 2: Ходът и краят на Втората световна война</h4>
+                <p>В следващата статия проследяваме самата война &ndash; от нахлуването в Полша, през блицкрига в Западна Европа, битката за Великобритания, нахлуването в СССР, обрата при Сталинград, до края на войната в Европа и Азия.</p>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#versail"><span class="toc-num">1</span>Версайският договор</a></li>
+                    <li><a href="#ikonomika"><span class="toc-num">2</span>Икономическа катастрофа</a></li>
+                    <li><a href="#hitler"><span class="toc-num">3</span>Идването на Хитлер</a></li>
+                    <li><a href="#reynska-oblast"><span class="toc-num">4</span>Рейнската област</a></li>
+                    <li><a href="#anshlus"><span class="toc-num">5</span>Аншлус</a></li>
+                    <li><a href="#myunhen"><span class="toc-num">6</span>Мюнхенска конференция</a></li>
+                    <li><a href="#molotov-ribentrop"><span class="toc-num">7</span>Молотов &ndash; Рибентроп</a></li>
+                    <li><a href="#polsha"><span class="toc-num">8</span>Инсценировката в Полша</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">С кого сключва пакт Хитлер точно преди да нападне Полша?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">А) Съветския съюз</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">Б) Франция</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Италия</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u041f\u0430\u043a\u0442\u044a\u0442 \u041c\u043e\u043b\u043e\u0442\u043e\u0432 \u2013 \u0420\u0438\u0431\u0435\u043d\u0442\u0440\u043e\u043f \u0435 \u0441\u043a\u043b\u044e\u0447\u0435\u043d \u0441\u044a\u0441 \u0421\u044a\u0432\u0435\u0442\u0441\u043a\u0438\u044f \u0441\u044a\u044e\u0437.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0410) \u0421\u044a\u0432\u0435\u0442\u0441\u043a\u0438\u044f \u0441\u044a\u044e\u0437.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-wwii-part-1';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u0424\u0440\u0435\u043d\u0441\u043a\u0430\u0442\u0430 \u0440\u0435\u0432\u043e\u043b\u044e\u0446\u0438\u044f: \u043a\u043e\u0433\u0430\u0442\u043e \u0441\u0432\u0435\u0442\u044a\u0442 \u0441\u0435 \u043f\u0440\u0435\u043e\u0431\u044a\u0440\u043d\u0430', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/French revolution picture.jpg', link: './Blog-post-french-revolution.html', date: '20.06.2024\u0433.' },
+            { title: '\u0422\u043e\u0434\u043e\u0440 \u0416\u0438\u0432\u043a\u043e\u0432 \u0438 \u043a\u043e\u043c\u0443\u043d\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0430 \u0411\u044a\u043b\u0433\u0430\u0440\u0438\u044f', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Communist party.jpg', link: './Blog-post-Todor-Zhivkov.html', date: '08.07.2026\u0433.' },
+            { title: '\u0410\u043b\u0435\u043a\u0441\u0430\u043d\u0434\u044a\u0440 \u041a\u043e\u043b\u0447\u0430\u043a: \u0412\u044a\u0440\u0445\u043e\u0432\u043d\u0438\u044f\u0442 \u0443\u043f\u0440\u0430\u0432\u0438\u0442\u0435\u043b \u043d\u0430 \u0420\u0443\u0441\u0438\u044f', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Kolchak-banner.jpg', link: './blog-post-Kolchak.html', date: '12.07.2026\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+</body>
+</html>
