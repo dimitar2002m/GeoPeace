@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Васил Левски: Живот и Идеи - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        /* Header се управлява от navbar.js */
+
+        /* ── HERO BANNER ── */
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* ── ARTICLE ── */
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 22px;
+            margin-bottom: 22px;
+        }
+
+        .article-body ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--gold);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        /* ── QUIZ ── */
+        .quiz-question {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--ink);
+        }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--gold); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ── RECOMMENDED ── */
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .rec-post-date {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        /* ── PROGRESS BAR ── */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ── DIVIDER ── */
+        .ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--gold);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-levski">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- NAVBAR — зарежда се от navbar.js -->
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Банер - Васил Левски.jpg" alt="Васил Левски">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Васил Левски: Живот, Идеи и Наследство</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">•</span>
+            <span>21 Февруари 2026</span>
+            <span class="dot">•</span>
+            <span>7 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <!-- ARTICLE -->
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Васил Иванов Кунчев, известен още като Васил Левски и <em>Апостола на свободата</em>, е една от най-значимите фигури в българската история. Неговото име е символ на борбата за независимост и справедливост.</p>
+
+            <h3 data-i18n="t3">Ранни години и образование</h3>
+            <p data-i18n="t4">Васил Иванов Кунчев е роден на 18 юли 1840 година в Карлово <em>(според най-новите исторически данни)</em>. Той получава образованието си в местното училище и в Стара Загора, като рано проявява интерес към националната съдба.</p>
+
+            <figure>
+                <img src="./images/posts/Levski child.png" alt="Илюстрация на Васил Иванов Кунчев като дете">
+                <figcaption data-i18n="t5">Илюстрация на Васил Иванов Кунчев като дете. Създадена с AI.</figcaption>
+            </figure>
+
+            <h3 data-i18n="t6">Революционна дейност</h3>
+            <p data-i18n="t7">През 1869 г. Васил Левски основава Вътрешна революционна организация (ВРО) с център Ловеч. Левски обикаля страната пет пъти в периода от 1869 до 1872 г. Той създава тайни революционни комитети в различни градове и села, които стават основна част от организацията.</p>
+            <p data-i18n="t8">Чрез тях се подготвя населението за бъдещо въстание срещу османската власт. Комитетите работят в пълна тайна, набирайки членове, събирайки средства и оръжие и поддържайки връзка помежду си чрез доверени хора.</p>
+
+            <figure>
+                <img src="./images/posts/vro-map.jpg" alt="ВРО карта">
+                <figcaption>Мрежата от революционни комитети, създадена от Димитър Манолов<figcaption>
+            </figure>
+
+            <h3 data-i18n="t9">Идеите за „Чиста и свята република"</h3>
+            <blockquote>
+                „Ако спечеля — печеля за цял народ. Ако загубя — губя само мене си."
+            </blockquote>
+            <p data-i18n="t10">Левски мечтае за република, в която всички хора, независимо от религия и етнос, живеят в равноправие. Неговите възгледи са дълбоко хуманистични и изпреварват времето си с десетилетия.</p>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t11">Арест и безсмъртие</h3>
+            <p data-i18n="t12">През декември 1872 г. е заловен в Къкринското ханче и по-късно обесен на 18 февруари 1873 г. в София. Неговата саможертва става катализатор за българската независимост през 1878 г.</p>
+
+            <p data-i18n="t13">Съществува спор между историците, къде точно е погребан Васил Иванов Кунчев. Първоначално Апостолът е бил погребан в Позорното гробище на София.</p>
+
+            <ul>
+                <li><strong>Хипотеза 1:</strong> Васил Левски е погребан в църквата „Св. Петка Самарджийска". Тази версия е подкрепена от писателя Николай Хайтов.</li>
+                <li><strong>Хипотеза 2:</strong> Според историка Николай Иванов и проф. Ненчев, гробът се намира на ул. „Даме Груев" № 6. Там се намира и главата на Гаврил Хлътев (Георги Бенковски).</li>
+                <li><strong>Хипотеза 3:</strong> Васил Иванов Кунчев е препогребан в църквата „Свети Николай Мирликийски Чудотворец".</li>
+                <li><strong>Хипотеза 4:</strong> Гробът се намира под паметника на Васил Левски.</li>
+            </ul>
+
+            <p data-i18n="t14"><strong>Все още всичко е в сферата на хипотезите!</strong> Историческата наука продължава да търси окончателен отговор на този въпрос.</p>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- QUIZ -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Къде е роден Васил Левски?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) Ловеч</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">Б) София</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">В) Карлово</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- RECOMMENDED -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace · Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// ── ЧЕТЕНЕ ПРОГРЕС ──
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+// ── ВИКТОРИНА ──
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '✅ Вярно! Левски е роден в Карлово през 1840 г.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '❌ Не е вярно. Правилният отговор е В) Карлово.';
+    }
+}
+
+// ── ПРЕПОРЪЧАНИ ПУБЛИКАЦИИ (динамични) ──
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-levski';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        // Fallback — статични препоръки ако няма blogs в localStorage
+        const fallback = [
+            { title: 'Причини за избухването на Първата Световна война', category: 'История', image: 'images/posts/Psw.jpg', link: './Blog post- first-war.html', date: '20.12.2024г.' },
+            { title: 'От ледници до руди: Географският облик на Швеция', category: 'География', image: 'images/posts/sweden.jpg', link: './blog-post-Sweden.html', date: '20.12.2024г.' },
+            { title: 'Стамболов: Диктатор или модернизатор?', category: 'История', image: 'images/posts/stambolov.jpg', link: './Blog-post-Stambolov.html', date: '20.12.2024г.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Без заглавие';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? `post.html?slug=${p.slug}` : '#';
+        return recPostHTML(title, p.category || 'Публикация', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return `
+    <a class="rec-post" href="${link}">
+        <img src="${image}" alt="${title}" onerror="this.style.background='#e8e0d0';this.removeAttribute('src')">
+        <div class="rec-post-info">
+            <div class="rec-post-cat">${category}</div>
+            <div class="rec-post-title">${title}</div>
+            <div class="rec-post-date">${date}</div>
+        </div>
+    </a>`;
+}
+
+// ── КАТЕГОРИИ ──
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">Няма категории.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c => `
+        <a href="index.html" style="
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        " onmouseover="this.style.background='var(--gold)';this.style.color='var(--ink)'"
+           onmouseout="this.style.background='var(--cream)';this.style.color='var(--ink)'"
+        >#${c}</a>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+
+</body>
+</html>

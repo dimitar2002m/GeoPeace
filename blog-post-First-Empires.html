@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Владетели и държави: Първите империи - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209; --paper: #faf8f3; --cream: #f2ede0; --gold: #b8860b; --gold-light: #d4a42a;
+            --red: #8b1a1a; --muted: #7a6f5e; --border: #e0d8c8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; font-family: 'Source Serif 4', serif; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+        .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .article-body ul, .article-body ol { margin: 0 0 22px 20px; padding: 0; }
+        .article-body ul li, .article-body ol li { font-size: 17px; line-height: 1.8; color: #2a2218; margin-bottom: 8px; }
+        .term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+        .term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+        .term-box p { font-size: 15px; margin-bottom: 0; color: #2a2218; }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.2s, transform 0.2s; }
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+        .quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; transition: all 0.2s ease; }
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); transition: transform 0.2s; cursor: pointer; }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-info { flex: 1; }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; transition: width 0.1s linear; width: 0%; }
+        .ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-first-empires">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<div class="article-hero">
+    <img src="./images/posts/First-Empires-banner.jpg" alt="Владетели и държави: Първите империи">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Владетели и държави: Първите империи</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>17 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>8 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Представете си света преди хиляди години &ndash; време на велики завоевания, могъщи владетели и раждането на първите империи! В тази статия ще разберем как отделните царства прерастват в нещо много по-голямо &ndash; истински империи, обхващащи множество народи под една-единствена власт, и ще се запознаем с най-мащабната от всички &ndash; Персийската.</p>
+
+            <h3 id="vladetel" data-i18n="t3">Ролята на владетеля в Древен Египет и Месопотамия</h3>
+
+            <p data-i18n="t4">В древността властта не се упражнявала така, както я познаваме днес. Египетските <strong>фараони</strong> се считали за богове на земята &ndash; не просто управници, а божествени същества, чиято власт се предавала от баща на син, създавайки династии, управлявали векове наред. В Месопотамия пък първите владетели на градовете-държави тръгват от по-скромни позиции &ndash; военачалници или главни жреци на храма &ndash; преди постепенно да натрупат достатъчно власт, за да се провъзгласят за царе. (За повече по темата &ndash; вижте нашите статии за <a href="./blog-post-Ancient-Egypt.html">Древен Египет</a> и <a href="./blog-post-Mesopotamia.html">Месопотамия</a>.)</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="imperii" data-i18n="t5">От царство към империя</h3>
+
+            <p data-i18n="t6">Сред най-впечатляващите ранни империи са <strong>Асирийската</strong> и <strong>Новобавилонската</strong>. Асирийците са известни като безмилостни воини, създали една от първите професионални армии в историята &ndash; използвайки нови военни технологии и тактики, които им позволяват да завладеят огромни територии. Новобавилонската империя пък процъфтява под управлението на цар <strong>Навуходоносор II</strong>, по чието време са построени легендарните Висящи градини на Вавилон &ndash; едно от седемте чудеса на древния свят.</p>
+
+            <p data-i18n="t7">Тези ранни империи имат няколко общи ключови особености: <strong>централизирано управление</strong>, при което всичко се контролира от столицата; <strong>професионални армии</strong> &ndash; войници, занимаващи се единствено с война, вместо селяни, викани при нужда; <strong>развита администрация</strong> от чиновници, управляващи различните области; и <strong>културен обмен</strong> &ndash; смесване на традиции от различни завладени народи.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="persiya" data-i18n="t8">Персийската империя &ndash; гигантът на древността</h3>
+
+            <p data-i18n="t9">Ако асирийците и вавилонците показват какво е империя, <strong>Персийската империя</strong> показва колко голяма може да стане. Тя е най-голямата държава в древния свят &ndash; простира се от Индия до Гърция и от Египет до Централна Азия. Персийските царе се наричат <strong>"Цар на царете"</strong> и управляват над милиони хора от десетки различни народи.</p>
+
+            <p data-i18n="t10">За разлика от много завоеватели преди тях, персите са забележително мъдри управници &ndash; позволяват на завладените народи да запазят своите обичаи, религия и традиции, вместо да им налагат насилствено собствената си култура. Именно тази толерантност е една от причините империята им да просъществува толкова дълго и стабилно.</p>
+
+            <div class="term-box">
+                <span class="term-label">Ново понятие</span>
+                <span class="term-name">Сатрапия</span>
+                <p>Административна област в Персийската империя, управлявана от областен управител, наречен сатрап &ndash; система, позволяваща на огромната империя да бъде управлявана ефективно, без всичко да зависи от една-единствена столица.</p>
+            </div>
+
+            <h3 id="uspeh" data-i18n="t11">Защо Персийската империя била толкова успешна?</h3>
+
+            <ol>
+                <li><strong>Толерантност</strong> към различните култури и религии на завладените народи</li>
+                <li>Отлична пътна мрежа &ndash; прочутият <strong>"Царски път"</strong>, свързващ различните части на империята</li>
+                <li>Ефективна администрация &ndash; империята е разделена на <strong>сатрапии</strong> (области)</li>
+                <li>Силна армия, съставена от воини от множество различни народи</li>
+            </ol>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="zakluchenie" data-i18n="t12">Какво научихме за древните империи?</h3>
+
+            <p data-i18n="t13">Първите империи ни показват как хората се научават да живеят заедно в големи, многонационални общности. Те създават основите на модерната държава &ndash; законите, администрацията, армията и дипломацията. Тези древни цивилизации ни учат, че успешното управление изисква не само сила, но и мъдрост, толерантност и способност за адаптация &ndash; урок, чието наследство продължава да влияе върху нашия свят и днес.</p>
+
+        </article>
+    </main>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#vladetel"><span class="toc-num">1</span>Ролята на владетеля</a></li>
+                    <li><a href="#imperii"><span class="toc-num">2</span>От царство към империя</a></li>
+                    <li><a href="#persiya"><span class="toc-num">3</span>Персийската империя</a></li>
+                    <li><a href="#uspeh"><span class="toc-num">4</span>Тайната на успеха</a></li>
+                    <li><a href="#zakluchenie"><span class="toc-num">5</span>Заключение</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Как персийските царе наричали себе си?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">А) Цар на царете</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">Б) Фараон</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Върховен управител</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u041f\u0435\u0440\u0441\u0438\u0439\u0441\u043a\u0438\u0442\u0435 \u0446\u0430\u0440\u0435 \u0441\u0435 \u043d\u0430\u0440\u0438\u0447\u0430\u043b\u0438 "\u0426\u0430\u0440 \u043d\u0430 \u0446\u0430\u0440\u0435\u0442\u0435".';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0410) \u0426\u0430\u0440 \u043d\u0430 \u0446\u0430\u0440\u0435\u0442\u0435.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-first-empires';
+    const approved = blogs.filter(b => b.status === 'approved' && b.slug !== currentSlug).sort(() => Math.random() - 0.5).slice(0, 5);
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u0414\u0440\u0435\u0432\u0435\u043d \u0415\u0433\u0438\u043f\u0435\u0442: \u0417\u0435\u043c\u044f\u0442\u0430 \u043d\u0430 \u0444\u0430\u0440\u0430\u043e\u043d\u0438\u0442\u0435', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Ancient-Egypt-banner.jpg', link: './blog-post-Ancient-Egypt.html', date: '17.07.2026\u0433.' },
+            { title: '\u0414\u044a\u0440\u0436\u0430\u0432\u0438\u0442\u0435 \u0432 \u041c\u0435\u0441\u043e\u043f\u043e\u0442\u0430\u043c\u0438\u044f', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Mesopotamia-banner.jpg', link: './blog-post-Mesopotamia.html', date: '17.07.2026\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+
+</body>
+</html>

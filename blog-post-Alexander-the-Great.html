@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империята на Александър Велики - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --ink:#1a1209; --paper:#faf8f3; --cream:#f2ede0; --gold:#b8860b; --gold-light:#d4a42a; --red:#8b1a1a; --muted:#7a6f5e; --border:#e0d8c8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; background: var(--ink); }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h1, .article-body h2, .article-body h3 { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; font-size: 24px; }
+        .article-body h1::before, .article-body h2::before, .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .article-body ul, .article-body ol { margin: 0 0 22px 20px; }
+        .article-body li { font-size: 17px; line-height: 1.8; margin-bottom: 8px; }
+        .article-body img { max-width: 100%; border-radius: 6px; margin: 20px 0; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; width: 0%; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-Alexander-the-Great">
+
+<div class="reading-progress" id="readingProgress"></div>
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<div class="article-hero">
+    <img src="images/posts/Alexander-Great.jpg" alt="Империята на Александър Велики" onerror="this.style.display='none'">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title">Империята на Александър Велики</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>14.08.2026г.</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-layout">
+    <main>
+        <article class="article-body" id="article-content">
+<p>Представете си млад мъж на едва 20 години, който наследява царство и решава, че това не му е достатъчно. Той иска да завладее целия познат свят. Звучи като приказка, нали? Но това е истинската история на Александър Велики — един от най-великите пълководци в историята на човечеството.</p>
+
+<h2>Всичко започва с Филип II</h2>
+<p>Преди да говорим за Александър, трябва да опознаем баща му — цар Филип II от Македония.</p>
+<p>Македония се намирала на север от Елада и дълго време гърците я смятали за „изостанала“ земя. Но Филип II променил всичко. В средата на IV в. пр. Хр. той направил нещо гениално — създал нов вид армия, каквато светът не бил виждал. Войниците му се сражавали в плътни редици с копия, дълги около 6 метра! Представете си стена от остри върхове — почти непробиваема.</p>
+<p>С тази армия Филип победил Атина и другите гръцки градове-държави и наложил властта си над цяла Елада и част от Тракия. Мечтата му обаче била още по-голяма — да тръгне срещу могъщата Персийска империя. За съжаление, той бил убит, преди да осъществи плана си.</p>
+<p>Тази мечта наследил синът му — Александър.</p>
+
+<figure style="text-align: center;">
+    <img src="./images/posts/Alexander the Great - Horse.jfif" alt="Александър Велики">
+</figure>
+
+<h2>Кой е Александър?</h2>
+<p>Александър Велики живял от 336 до 323 г. пр. Хр. — само  33 години, но какви години!</p>
+<p>От малък той показвал изключителни способности. Учителят му бил не кой да е, а Аристотел — един от най-великите мислители на всички времена. Александър обичал литературата, четял с удоволствие „Илиада“ на Омир и мечтаел за слава и приключения.</p>
+<p>Когато баща му загинал, Александър поел властта и веднага се заел с голямата цел: завоюването на Персия.</p>
+
+<h2>Завоевателният поход — невероятното пътешествие</h2>
+
+<h3>Първите победи</h3>
+<p>Александър събрал огромна армия от гърци, македонци и траки и потеглил към Мала Азия. Там нанесъл първите си удари срещу персите.</p>
+<p>Персийският цар Дарий III дълго не успявал да му даде решително сражение. А Александър не спирал — напредвал все по-навътре в персийските земи.</p>
+
+<figure style="text-align: center;">
+    <img src="./images/posts/Alexander-Great-battle.jpg" alt="Александър Велики в битка">
+    <figcaption><b>Александър Велики в битка</b></figcaption>
+</figure>
+
+<h3>Битката при Исос (333 г. пр. Хр.)</h3>
+<p>Едно от най-важните сражения станало при Исос — близо до днешна Турция. Персийската армия била многократно по-голяма, но Александър използвал хитра тактика и разгромил Дарий III. Персийският цар избягал, изоставяйки дори семейството си!</p>
+
+<h3>Краят на Персийската империя</h3>
+<p>През 331 г. пр. Хр. при Гавгамела се стигнало до решителната битка. Персите били окончателно разгромени. Огромната им империя паднала в краката на Александър.</p>
+<p>Но той не спрял дотук. Армията му продължила на изток — през Средна Азия, чак до Индия, до бреговете на река Инд. Едва тогава изтощените войници отказали да вървят по-нататък.</p>
+
+<h2>Империята — сливане на народи и култури</h2>
+<p>Александър установил столицата си в древния Вавилон. Из цялата огромна империя основавал нови градове по гръцки образец — много от тях носели неговото име Александрия. Най-известната е Александрия в Египет, която станала един от най-великите градове на древния свят.</p>
+<p>Но Александър не просто завоювал — той смесвал народите. Насърчавал браковете между своите войници и местните жени. Давал на персите високи постове в армията и държавата. Мечтаел да слее победители и победени в един народ.</p>
+<p style="font-style: italic; border-left: 3px solid var(--red); padding-left: 16px; color: var(--muted);">„Александър Велики вярвал в мирното сливане между победители и победен народ.“</p>
+
+<h2>Краят на един велик живот</h2>
+<p>През 323 г. пр. Хр. Александър Велики починал в Вавилон на само 33 години. Причините за смъртта му и до днес са загадка за историците — болест, отрова или нещо друго?</p>
+<p>След смъртта му огромната империя се разпаднала. Но делото му останало — гръцката култура се разпространила из целия Близък изток и Египет, а светът никога повече не бил същият.</p>
+
+<h2>Накратко — защо Александър е велик?</h2>
+<table style="width:100%; border-collapse: collapse; margin: 20px 0; font-size: 16px;">
+    <thead>
+        <tr style="background: var(--cream);">
+            <th style="border: 1px solid var(--border); padding: 12px 16px; text-align: left;">Постижение</th>
+            <th style="border: 1px solid var(--border); padding: 12px 16px; text-align: left;">Подробност</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Завладени земи</td>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">От Балканите до Индия</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Основани градове</td>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Над 70 града на негово име</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Победени империи</td>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Персийската империя на Дарий III</td>
+        </tr>
+        <tr>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Възраст при смъртта</td>
+            <td style="border: 1px solid var(--border); padding: 12px 16px;">Само на 33 години</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Помислете и обсъдете</h2>
+<ul>
+    <li>Смятате ли, че Александър е бил освободител или завоевател за покорените народи?</li>
+    <li>Как мислите — добро или лошо е да смесваш различни народи и култури в една империя?</li>
+    <li>Ако бяхте войник в армията на Александър, бихте ли продължили похода до края на света?</li>
+</ul>
+        </article>
+    </main>
+    <aside class="sidebar">
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts"><div class="rec-empty">Зареждане...</div></div>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+</footer>
+
+<script src="posts-data.js"></script>
+<script src="js/posts-loader.js"></script>
+<script>
+function recPostHTML(t,c,i,l,d){return '<a class="rec-post" href="'+l+'"><img src="'+i+'" alt="'+t+'" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')"><div><div class="rec-post-cat">'+c+'</div><div class="rec-post-title">'+t+'</div><div class="rec-post-date">'+d+'</div></div></a>';}
+window.geopeacePostsReady().then(blogs=>{
+    const approved = blogs.filter(b=>b.status==='approved' && b.slug!=='blog-post-Alexander-the-Great').sort(()=>Math.random()-0.5).slice(0,5);
+    const rc = document.getElementById('recommended-posts');
+    rc.innerHTML = approved.length ? approved.map(p=>recPostHTML(p.title||'', p.category||'', p.image||'images/posts/default.jpg', p.link||'#', p.date||'')).join('') : '<div class="rec-empty">Няма други публикации.</div>';
+    const cats = [...new Set(blogs.filter(b=>b.status==='approved').map(b=>b.category).filter(Boolean))];
+    document.getElementById('categories-block').innerHTML = cats.map(c=>'<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;">#'+c+'</a>').join('');
+});
+</script>
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+</body>
+</html>

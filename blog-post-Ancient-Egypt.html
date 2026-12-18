@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Древен Египет: Земята на фараоните и пирамидите - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ═══ ЕГИПЕТСКА ТЕМА: пясъчник, лазурит и злато вместо стандартната бордо-кремава палитра ═══ */
+        :root {
+            --ink: #2b1a0e;
+            --paper: #faf6ec;
+            --cream: #f1e2b8;
+            --gold: #c9a227;
+            --gold-light: #e0bf55;
+            --accent: #1b6b6b;
+            --accent-dark: #123f3f;
+            --muted: #8a7355;
+            --border: #ddc99a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5) sepia(0.35);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18,63,63,0.92) 0%, rgba(43,26,14,0.35) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        /* Декоративна пирамида в ъгъла на банера */
+        .hero-pyramid {
+            position: absolute;
+            bottom: 0;
+            right: 40px;
+            width: 0;
+            height: 0;
+            border-left: 90px solid transparent;
+            border-right: 90px solid transparent;
+            border-bottom: 130px solid rgba(201, 162, 39, 0.28);
+            pointer-events: none;
+        }
+        .hero-pyramid::after {
+            content: '';
+            position: absolute;
+            bottom: -130px;
+            right: -170px;
+            width: 0;
+            height: 0;
+            border-left: 55px solid transparent;
+            border-right: 55px solid transparent;
+            border-bottom: 80px solid rgba(201, 162, 39, 0.18);
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .article-body {
+            background: #fffdf6;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(43,26,14,0.06);
+            position: relative;
+        }
+
+        /* Тънка "лазуритова" горна лента вместо обикновена рамка */
+        .article-body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+            border-radius: 4px 4px 0 0;
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #33230f;
+        }
+
+        .article-body p strong { color: var(--accent-dark); }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* "Картуш" рамка за акцентиране на нови понятия — овална рамка,
+           напомняща на йероглифния картуш около имената на фараоните */
+        .cartouche {
+            margin: 24px 0;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, var(--cream), #fff8e6);
+            border: 2px solid var(--gold);
+            border-radius: 999px / 40px;
+            position: relative;
+        }
+
+        .cartouche .term-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .cartouche .term-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .cartouche p {
+            font-size: 15px;
+            margin-bottom: 0;
+            color: #33230f;
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(43,26,14,0.12);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fffdf6;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(43,26,14,0.05);
+        }
+
+        .sidebar-block-title {
+            background: var(--accent-dark);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-list a:hover { color: var(--accent); transform: translateX(4px); }
+
+        .toc-list a .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--gold);
+            opacity: 0.8;
+            font-weight: 700;
+            min-width: 22px;
+        }
+
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--accent); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* Анкх символ вместо звездички — тематичен разделител */
+        .ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 26px;
+            margin: 35px 0;
+            letter-spacing: 20px;
+            opacity: 0.65;
+        }
+
+        footer {
+            background: var(--accent-dark);
+            border-top: 3px solid var(--gold);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+            .hero-pyramid { display: none; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-ancient-egypt">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Ancient-Egypt-banner.jpg" alt="Древен Египет">
+    <div class="hero-pyramid"></div>
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Древен Египет: Земята на фараоните и пирамидите</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>17 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>8 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Представете си земя, където могъщи <strong>фараони</strong> управляват с божествена власт, където се издигат величествени <strong>пирамиди</strong>, които и днес ни карат да се чудим как са построени. Добре дошли в света на <strong>Древен Египет</strong> &ndash; една от най-завладяващите цивилизации в човешката история!</p>
+
+            <h3 id="nil" data-i18n="t3">Животът в ритъма на Нил</h3>
+
+            <p data-i18n="t4">Цивилизацията на Древен Египет се заражда в Североизточна Африка, в долината на река <strong>Нил</strong>. Между 5000 и 4000 г. пр. Хр. египтяните се заселват в плодородната долина, където пустинята отстъпва място на зелените полета. Страната се поделя на две области според течението на реката: <strong>Горен Египет</strong> &ndash; на юг, и <strong>Долен Египет</strong> &ndash; на север.</p>
+
+            <div class="cartouche">
+                <span class="term-label">Ново понятие</span>
+                <span class="term-name">Обединението на Египет</span>
+                <p>Около <strong>3100 г. пр. Хр.</strong> Горен и Долен Египет се обединяват в едно царство под властта на <strong>първия фараон</strong> &ndash; момент, който бележи истинското начало на древноегипетската държава.</p>
+            </div>
+
+            <p data-i18n="t5">Развитието на земеделието се дължи на плодородния климат и разливите на Нил. Всяка година през юли водите му заливат полетата и оставят в почвата плодородна тиня. За да оцелеят в иначе сухата пустиня, египтяните прокопават <strong>канали</strong> и изграждат <strong>бентове</strong>. През октомври, когато водите се оттеглят, те засяждат полетата си &ndash; природен ритъм, около който се изгражда целият им начин на живот.</p>
+
+            <div class="ornament">&#9755;</div>
+
+            <h3 id="darzhava" data-i18n="t6">Възникване на държавата</h3>
+
+            <p data-i18n="t7">Изграждането на напоителната система изисквало много работници и сложна организация. Появяват се професиите на <strong>писари, занаятчии и войници</strong>. Постепенно се оформят социални групи с различни задължения, а с тях &ndash; и <strong>градове</strong>, центрове на властта, занаятите и търговията. Управлението на градовете-държави се поверявало на <strong>жреци и благородници</strong>, които контролирали териториите и събирали данъци от земеделците.</p>
+
+            <p data-i18n="t8">Около 3100 г. пр. Хр., след обединението на Горен и Долен Египет, първият цар <strong>Менес</strong> построил столицата си в <strong>Мемфис</strong> &ndash; град, който столетия наред остава символ на обединената египетска власт.</p>
+
+            <div class="ornament">&#9755;</div>
+
+            <h3 id="staro-tsarstvo" data-i18n="t9">Старото царство: Времето на пирамидите</h3>
+
+            <p data-i18n="t10">По време на <strong>Старото царство</strong> (около 2700&ndash;2200 г. пр. Хр.) фараоните построяват най-големите пирамиди в египетската история. Царете имат неограничена власт и биват почитани като живи богове на земята. В края на този период обаче започват вътрешни борби, които довеждат до разпадане на централната власт &ndash; напомняне, че дори най-могъщите царства не са застраховани от вътрешни кризи.</p>
+
+            <h3 id="sredno-tsarstvo" data-i18n="t11">Средното царство и нашествието на хиксосите</h3>
+
+            <div class="cartouche">
+                <span class="term-label">Ново понятие</span>
+                <span class="term-name">Хиксосите</span>
+                <p>Азиатски номадски народ, който завладява Египет и го управлява близо <strong>100 години</strong> &ndash; едно от малкото периоди, в които страната попада под чужда власт в древността.</p>
+            </div>
+
+            <p data-i18n="t12">Около 2000 г. пр. Хр. Египет отново се обединява. През <strong>Средното царство</strong> страната постига нов разцвет, но по-късно бива завладяна от азиатски номади, наречени <strong>хиксоси</strong>, които управляват египетските земи около столетие, преди египтяните да си възвърнат независимостта.</p>
+
+            <div class="ornament">&#9755;</div>
+
+            <h3 id="novo-tsarstvo" data-i18n="t13">Новото царство: Египетската империя</h3>
+
+            <p data-i18n="t14">През <strong>Новото царство</strong> (около 1500&ndash;1000 г. пр. Хр.) Египет преживява време на военни походи и териториални завоевания. Страната се превръща в могъща империя, простираща се от <strong>Нубия</strong> на юг до река <strong>Ефрат</strong> на север. Най-прочутият завоевател е фараонът <strong>Тутмос III</strong>, който извършва 17 военни похода в Азия, разширявайки границите на египетското влияние далеч отвъд долината на Нил.</p>
+
+            <p data-i18n="t15">Египетските фараони от този период трябва непрекъснато да защитават границите си &ndash; от заплахи откъм Палестина и Сирия на североизток, както и да пазят достъпа до богатата на злато Нубия на юг, чиито ресурси подхранват могъществото на империята.</p>
+
+            <div class="ornament">&#9755;</div>
+
+            <h3 id="zakluchenie" data-i18n="t16">Заключение</h3>
+
+            <p data-i18n="t17">В Египет възниква една от първите велики цивилизации в човешката история. Разливите на Нил допринасят за развитието на земеделието, а нуждата от организирано управление довежда до създаването на сложна и могъща държава. През Старото, Средното и Новото царство Египет преживява периоди на разцвет и упадък, но винаги успява да се възроди като могъща сила в древния свят &ndash; наследство, чиито пирамиди и до днес будят учудване по целия свят.</p>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#9733; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#nil"><span class="toc-num">1</span>Животът покрай Нил</a></li>
+                    <li><a href="#darzhava"><span class="toc-num">2</span>Възникване на държавата</a></li>
+                    <li><a href="#staro-tsarstvo"><span class="toc-num">3</span>Старото царство</a></li>
+                    <li><a href="#sredno-tsarstvo"><span class="toc-num">4</span>Средното царство</a></li>
+                    <li><a href="#novo-tsarstvo"><span class="toc-num">5</span>Новото царство</a></li>
+                    <li><a href="#zakluchenie"><span class="toc-num">6</span>Заключение</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#9733; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Кой народ завладява и управлява Египет около 100 години през Средното царство?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">А) Хиксосите</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">Б) Персите</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Асирийците</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#9733; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#9733; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u0425\u0438\u043a\u0441\u043e\u0441\u0438\u0442\u0435 \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u0432\u0430\u0442 \u0415\u0433\u0438\u043f\u0435\u0442 \u043e\u043a\u043e\u043b\u043e 100 \u0433\u043e\u0434\u0438\u043d\u0438.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0410) \u0425\u0438\u043a\u0441\u043e\u0441\u0438\u0442\u0435.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-ancient-egypt';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u041f\u0440\u0430\u0438\u0441\u0442\u043e\u0440\u0438\u044f\u0442\u0430 \u043d\u0430 \u0411\u044a\u043b\u0433\u0430\u0440\u0438\u044f', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Prehistory-Bulgaria-banner.jpg', link: './blog-post-Prehistory-Bulgaria.html', date: '17.07.2026\u0433.' },
+            { title: '\u0410\u043c\u0430\u0437\u043e\u043d\u043a\u0430 \u2013 \u0417\u0435\u043b\u0435\u043d\u043e\u0442\u043e \u0441\u044a\u0440\u0446\u0435 \u043d\u0430 \u043f\u043b\u0430\u043d\u0435\u0442\u0430\u0442\u0430', category: '\u0413\u0435\u043e\u0433\u0440\u0430\u0444\u0438\u044f', image: 'images/posts/Amazonka.jpg', link: './blog-post-Amazon-geography.html', date: '16.12.2024\u0433.' },
+            { title: '\u041a\u0430\u0440\u043b \u0412\u0435\u043b\u0438\u043a\u0438: \u0418\u043c\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u044a\u0442, \u043a\u043e\u0439\u0442\u043e \u043f\u0440\u043e\u043c\u0435\u043d\u0438 \u0415\u0432\u0440\u043e\u043f\u0430', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Carl Great- banner.jfif', link: './blog-post-bg_Carl_Great.html', date: '20.12.2024\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--accent)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+</body>
+</html>

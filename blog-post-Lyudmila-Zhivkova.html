@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Людмила Живкова и различният ѝ поглед към режима - Geopeace</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink:#1a1209; --paper:#faf8f3; --cream:#f2ede0; --gold:#b8860b; --gold-light:#d4a42a; --red:#8b1a1a; --muted:#7a6f5e; --border:#e0d8c8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+        .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .article-body ul, .article-body ol { margin: 0 0 22px 20px; }
+        .article-body li { font-size: 17px; line-height: 1.8; margin-bottom: 8px; }
+        .term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+        .term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+        .term-box p { font-size: 15px; margin-bottom: 0; }
+        .timeline-box { margin: 22px 0; padding: 20px 24px; background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
+        .timeline-box .timeline-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+        .timeline-box ul { list-style: none; margin: 0; padding: 0; }
+        .timeline-box li { display: flex; gap: 14px; margin-bottom: 10px; font-size: 15px; }
+        .timeline-box li:last-child { margin-bottom: 0; }
+        .timeline-box .t-year { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--red); min-width: 70px; }
+        .prev-part-box { margin: 0 0 35px; padding: 20px 26px; background: var(--cream); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0; font-size: 15px; }
+        .prev-part-box a { color: var(--red); font-weight: 700; text-decoration: none; }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+        .toc-list a:hover { color: var(--red); }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+        .quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; }
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; width: 0%; }
+        .ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-lyudmila-zhivkova">
+<div class="reading-progress" id="readingProgress"></div>
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+<div class="article-hero">
+    <img src="./images/posts/Lyudmila-Zhivkova-banner.jpg" alt="Людмила Живкова">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title">Людмила Живкова и различният ѝ поглед към режима</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span><span class="dot">&bull;</span><span>5 Август 2026</span><span class="dot">&bull;</span><span>8 мин. четене</span>
+        </div>
+    </div>
+</div>
+<div class="page-layout">
+    <main><article class="article-body">
+
+        <div class="prev-part-box">&#8592; За контекста на близостта между България и СССР по това време виж <a href="./blog-post-Brezhnev-Bulgaria.html">Брежнев: Политика и близост с България</a>.</div>
+
+        <p>Малко фигури в българската комунистическа номенклатура са толкова необичайни, колкото <strong>Людмила Живкова</strong> - дъщеря на партийния лидер Тодор Живков, историчка по образование и министър на културата, чиито духовни възгледи рязко се разминават с официалната марксистко-ленинска идеология на държавата, която самата тя представлява.</p>
+
+        <h3 id="izdigane">Издигането във властта</h3>
+        <p>Людмила Живкова е историчка на изкуството, специализирала в Оксфорд и Москва. През 70-те години на XX век тя бързо се издига в йерархията на Българската комунистическа партия, като през 1975 г. поема председателството на Комитета за култура, а през 1979 г. влиза в Политбюро - ставайки един от най-влиятелните хора в страната, отговорни за културната политика.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Zhivkova_call.jpg"><figcaption style="text-align: center;">Людмила Живкова (вляво) по време на официално събитие.</figcaption></figure>
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="duhovnost">Необичайните духовни възгледи</h3>
+        <p>За разлика от типичния партиен функционер и от своя баща Тодор Живков, Живкова проявява дълбок интерес към <strong>източната философия, теософията и ученията на семейство Рьорих, известни като Агни йога</strong> – система от духовни възгледи, в която се срещат идеи за прераждането, космическата еволюция на съзнанието и връзката между изкуството и духовното развитие на човечеството. Тя проявява интерес и към астрологията и различни езотерични учения и практики – възгледи, които в значителна степен се разминават с официалния държавен атеизъм и диалектическия материализъм, залегнали в основата на марксистко-ленинската идеология.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Ludmila_Zhivkova.jpg"><figcaption style="text-align: center;">Людмила Живкова и Тодор Живков по време на посещението им в Индия (1981 г.)</figcaption></figure>
+
+        <div class="term-box">
+            <span class="term-label">За контекста</span>
+            <span class="term-name">Учението на Рьорих</span>
+            <p>Духовно-философска система, разработена от руския художник и мислител Николай Рьорих и съпругата му Елена - съчетание от източна философия, теософия и идеи за духовна еволюция чрез изкуство и красота. Тези възгледи са напълно чужди на официалната съветска и българска комунистическа идеология.</p>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="1300">1300 години България (1981 г.)</h3>
+        <p>Най-мащабният проект на Живкова е организирането на честванията по случай <strong>1300-годишнината от основаването на българската държава през 1981 г.</strong> Тя влага огромни държавни средства в национални тържества, изграждане на паметници, културни институции и международни изложби, целящи да представят богатото културно наследство на България. Проектът е и опит да се изгради специфична българска национална идентичност, наблягаща повече на хилядолетната история на страната, отколкото на класическата комунистическа интернационалистическа риторика.</p>
+
+         <figure style="text-align: center;"><img src="./images/posts/Shumen_1300_year.jpg"><figcaption style="text-align: center;">Паметникът 1300 години България, гр. Шумен</figcaption></figure>
+        <div class="timeline-box">
+            <div class="timeline-title">Кратка хронология</div>
+            <ul>
+                <li><span class="t-year">1942 г.</span><span>Раждането на Людмила Живкова</span></li>
+                <li><span class="t-year">1975 г.</span><span>Поема Комитета за култура</span></li>
+                <li><span class="t-year">1979 г.</span><span>Влиза в Политбюро на БКП</span></li>
+                <li><span class="t-year">1979 г.</span><span>Основава детското движение „Знаме на мира“</span></li>
+                <li><span class="t-year">1981 г.</span><span>Честванията на 1300 години България</span></li>
+                <li><span class="t-year">21 юли 1981 г.</span><span>Внезапната ѝ смърт на 38-годишна възраст</span></li>
+            </ul>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="napregnatost">Напрежение с партийните ортодокси</h3>
+        <p>Културната политика и духовните убеждения на Живкова предизвикват сериозно недоволство сред по-консервативните и ортодоксално мислещи членове на партийното ръководство. За тях нейният акцент върху национализма, духовността и връзката с "буржоазни" философски течения изглежда като опасно отклонение от марксистко-ленинската доктрина. Въпреки това позицията ѝ на дъщеря на държавния глава ѝ осигурява значителна закрила от пряка политическа атака, макар напрежението зад кулисите да остава постоянно.</p>
+
+         <figure style="text-align: center;"><img src="./images/posts/Ludmila_Zhivkova_Press.jpg"><figcaption style="text-align: center;">Реч на Людмила Живкова</figcaption></figure>
+
+        <div class="term-box">
+            <span class="term-label">Знаете ли, че...</span>
+            <span class="term-name">Знаме на мира</span>
+            <p>Международно детско движение, основано от Живкова през 1979 г., насърчаващо изкуството, културата и мира сред децата по света - проект, отразяващ нейния акцент върху духовността и хуманизма, различен от типичната комунистическа пропаганда, насочена към младежта.</p>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="smart">Внезапната смърт</h3>
+        <p>Людмила Живкова умира внезапно на <strong>21 юли 1981 г.</strong>, само на 38-годишна възраст, официално вследствие на мозъчен кръвоизлив. Ранната ѝ и неочаквана смърт, съчетана с необичайните ѝ духовни убеждения и напрегнатите ѝ отношения с част от партийното ръководство, поражда множество спекулации и теории през годините, макар нито една да не е убедително доказана.</p>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="zakluchenie">Заключение</h3>
+        <p>Людмила Живкова остава уникална фигура в историята на комунистическа България - високопоставен партиен функционер, чиито лични убеждения се разминават коренно с идеологията на системата, която тя самата служи да укрепва. Нейното наследство - от честванията на 1300-годишнината до различния ѝ поглед към културата и духовността - продължава да бъде предмет на дискусии и различни тълкувания сред историците и до днес.</p>
+
+    </article></main>
+    <aside class="sidebar">
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Съдържание</div><div class="sidebar-block-body"><ul class="toc-list">
+            <li><a href="#izdigane"><span class="toc-num">1</span>Издигането във властта</a></li>
+            <li><a href="#duhovnost"><span class="toc-num">2</span>Духовните възгледи</a></li>
+            <li><a href="#1300"><span class="toc-num">3</span>1300 години България</a></li>
+            <li><a href="#napregnatost"><span class="toc-num">4</span>Напрежение с ортодоксите</a></li>
+            <li><a href="#smart"><span class="toc-num">5</span>Внезапната смърт</a></li>
+        </ul></div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Мини викторина</div><div class="sidebar-block-body">
+            <p class="quiz-question">Кое събитие организира Людмила Живкова през 1981 г.?</p>
+            <div id="quiz-options">
+                <button class="quiz-btn" onclick="checkQuiz(this, false)">А) Олимпийските игри</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) 1300 години България</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Балканиада</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Препоръчани</div><div class="sidebar-block-body" id="recommended-posts"><div class="rec-empty">Зареждане...</div></div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Категории</div><div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div></div>
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+    </aside>
+</div>
+<footer><div class="foot-logo">GEOPEACE</div><p>&copy; 2026 Geopeace &middot; Димитър Манолов</p></footer>
+<script>
+window.addEventListener('scroll', () => { const a=document.querySelector('.article-body'); if(!a)return; const r=a.getBoundingClientRect(); const t=a.offsetHeight-window.innerHeight; const s=Math.max(0,-r.top); document.getElementById('readingProgress').style.width=Math.min(100,(s/t)*100)+'%'; });
+function checkQuiz(btn, correct) {
+    document.querySelectorAll('.quiz-btn').forEach(b=>b.disabled=true);
+    const fb=document.getElementById('quiz-feedback'); fb.style.display='block';
+    if(correct){btn.classList.add('correct');fb.style.background='#e8f5e9';fb.style.color='#2e7d32';fb.textContent='Вярно! През 1981 г. Живкова организира мащабните чествания на 1300-годишнината от основаването на българската държава.';}
+    else{btn.classList.add('wrong');document.querySelectorAll('.quiz-btn').forEach(b=>{if(b.onclick.toString().includes('true'))b.classList.add('correct');});fb.style.background='#fdecea';fb.style.color='#c62828';fb.textContent='Не е вярно. Правилният отговор е Б) 1300 години България.';}
+}
+function loadRecommended(){
+    const c=document.getElementById('recommended-posts'); const blogs=JSON.parse(localStorage.getItem('blogs'))||[];
+    const a=blogs.filter(b=>b.status==='approved'&&b.slug!=='blog-post-lyudmila-zhivkova').sort(()=>Math.random()-0.5).slice(0,5);
+    if(a.length===0){c.innerHTML='<div class="rec-empty">Зареждане...</div>';return;}
+    c.innerHTML=a.map(p=>{const t=p.title||p.bg?.title||'Без заглавие';const i=p.image||'images/posts/default.jpg';const l=p.slug?'post.html?slug='+p.slug:'#';return '<a class="rec-post" href="'+ (p.link&&p.link!=='#'?p.link:l) +'"><img src="'+i+'" alt="'+t+'" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')"><div><div class="rec-post-cat">'+(p.category||'')+'</div><div class="rec-post-title">'+t+'</div><div class="rec-post-date">'+(p.date||'')+'</div></div></a>';}).join('');
+    const cats=[...new Set(blogs.filter(b=>b.status==='approved').map(b=>b.category).filter(Boolean))];
+    document.getElementById('categories-block').innerHTML=cats.map(c=>'<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;">#'+c+'</a>').join('');
+}
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+</body>
+</html>

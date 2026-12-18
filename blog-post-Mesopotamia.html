@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Държавите в Месопотамия: Люлката на цивилизацията - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; font-family: 'Source Serif 4', serif; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+        .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .article-body h4 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--ink); margin: 26px 0 12px; }
+        .article-body ul { margin: 0 0 22px 20px; padding: 0; }
+        .article-body ul li { font-size: 17px; line-height: 1.8; color: #2a2218; margin-bottom: 8px; }
+        .term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+        .term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+        .term-box p { font-size: 15px; margin-bottom: 0; color: #2a2218; }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.2s, transform 0.2s; }
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+        .quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; transition: all 0.2s ease; }
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); transition: transform 0.2s; cursor: pointer; }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-info { flex: 1; }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; transition: width 0.1s linear; width: 0%; }
+        .ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-mesopotamia">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<div class="article-hero">
+    <img src="./images/posts/Mesopotamia-banner.jpg" alt="Държавите в Месопотамия">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Държавите в Месопотамия: Люлката на цивилизацията</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>17 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>9 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Преди хилядолетия, в плодородните земи между реките <strong>Тигър</strong> и <strong>Ефрат</strong>, се зараждат първите велики цивилизации на човечеството. <strong>Месопотамия</strong> &ndash; "земята между реките" &ndash; става свидетел на възхода и падението на могъщи империи, които оставят неизгладима следа в историята на света.</p>
+
+            <h3 id="shumeri" data-i18n="t3">Шумерските градове-държави: Началото на всичко</h3>
+
+            <p data-i18n="t4"><strong>Шумерите</strong> са първите, които създават организирани градове-държави в Месопотамия, около <strong>3500 г. пр. Хр.</strong> Техните градове-държави &ndash; Ур, Урук, Лагаш и други &ndash; са независими политически единици, всяка със собствен управител, армия и божества-покровители.</p>
+
+            <div class="term-box">
+                <span class="term-label">Ново понятие</span>
+                <span class="term-name">Зикурат</span>
+                <p>Стъпаловидна пирамида-храм &ndash; не просто религиозна сграда, а административен център, склад за зърно и символ на властта. Най-известният е зикуратът в Ур, който и днес впечатлява с величието си.</p>
+            </div>
+
+            <p data-i18n="t5">Всеки град-държава се състои от централен град със зикурат, околни селища и обработваеми земи, собствена армия и управление, и уникални традиции и култура &ndash; на практика малка, самостоятелна цивилизация в себе си.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="vavilon" data-i18n="t6">Старовавилонското царство: Хамурапи и неговите закони</h3>
+
+            <p data-i18n="t7">Около <strong>1894 г. пр. Хр.</strong> вавилонците създават могъща империя със столица <strong>Вавилон</strong>. Най-известният им владетел, <strong>цар Хамурапи</strong> (1792&ndash;1750 г. пр. Хр.), променя завинаги начина, по който обществото се управлява.</p>
+
+            <p data-i18n="t8"><strong>Законите на Хамурапи</strong> са първият писмен правен кодекс в историята, съдържащ 282 закона, издълбани върху каменна стела и поставени на обществени места, за да ги знаят всички граждани. Сред принципите им са прочутото "око за око, зъб за зъб", различни наказания според социалния статус, защита на слабите и бедните, и регулиране на търговията и собствеността &ndash; доказателство, че вавилонците разбират важността на реда и справедливостта в едно общество.</p>
+
+            <h3 id="asiriya" data-i18n="t9">Асирийското царство: Военната машина на древността</h3>
+
+            <p data-i18n="t10"><strong>Асирийците</strong> създават една от най-могъщите военни империи в древността (около 1365&ndash;609 г. пр. Хр.). Тяхната столица &ndash; първо Асур, а по-късно Ниневия &ndash; се превръща в център на власт, контролиращ огромни територии.</p>
+
+            <p data-i18n="t11">Асирийската армия е революционна за времето си &ndash; първите, използвали желязо масово за оръжия, с усъвършенствани обсадни машини, организирана кавалерия и колесници, и професионални войници вместо селяни-войници. Царе като Тиглатпаласар III и Саргон II разширяват империята от Персийския залив до Египет, създавайки на практика първата истинска световна империя.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="novo-vavilonsko" data-i18n="t12">Нововавилонското царство: Последният блясък</h3>
+
+            <p data-i18n="t13">През <strong>626 г. пр. Хр.</strong> Нововавилонското царство възстановява славата на Вавилон. Цар <strong>Навуходоносор II</strong> (605&ndash;562 г. пр. Хр.) превръща столицата в най-великолепния град на древния свят &ndash; с прочутите <strong>Висящи градини</strong>, едно от седемте чудеса на древния свят, зикурата Етеменанки (наричан и Вавилонската кула), великолепни дворци и храмове, и украсената с цветни керамични плочки Порта на Иштар.</p>
+
+            <h3 id="nasledstvo" data-i18n="t14">Наследството на месопотамските цивилизации</h3>
+
+            <p data-i18n="t15">Държавите в Месопотамия оставят неоценимо наследство в няколко направления. В политиката &ndash; първите писмени закони, организирана държавна администрация и дипломатически отношения между държави. В културата &ndash; клинописът като първата писменост, математика и астрономия, литература (епосът за Гилгамеш) и внушителна архитектура. В технологиите &ndash; колелото и грънчарския кръг, металургия на бронз и желязо, напоителни системи и градско планиране.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="zakluchenie" data-i18n="t16">Заключение</h3>
+
+            <p data-i18n="t17">Месопотамските градове-държави и империи полагат основите на съвременната цивилизация. От шумерските иновации, през вавилонските закони, до асирийските военни тактики &ndash; всяко от тези общества допринася за развитието на човечеството. Изучавайки тези древни цивилизации, разбираме как са се формирали основните принципи на управлението, правосъдието и обществената организация, които и днес влияят върху нашия свят.</p>
+
+        </article>
+    </main>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#shumeri"><span class="toc-num">1</span>Шумерските градове-държави</a></li>
+                    <li><a href="#vavilon"><span class="toc-num">2</span>Законите на Хамурапи</a></li>
+                    <li><a href="#asiriya"><span class="toc-num">3</span>Асирийското царство</a></li>
+                    <li><a href="#novo-vavilonsko"><span class="toc-num">4</span>Нововавилонското царство</a></li>
+                    <li><a href="#nasledstvo"><span class="toc-num">5</span>Наследството</a></li>
+                    <li><a href="#zakluchenie"><span class="toc-num">6</span>Заключение</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Кой е първият писмен правен кодекс в историята?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">А) Законите на Хамурапи</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">Б) Законите на Дракон</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Законите на Юстиниан</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u0417\u0430\u043a\u043e\u043d\u0438\u0442\u0435 \u043d\u0430 \u0425\u0430\u043c\u0443\u0440\u0430\u043f\u0438 \u0441\u0430 \u043f\u044a\u0440\u0432\u0438\u044f\u0442 \u043f\u0438\u0441\u043c\u0435\u043d \u043f\u0440\u0430\u0432\u0435\u043d \u043a\u043e\u0434\u0435\u043a\u0441.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0410) \u0417\u0430\u043a\u043e\u043d\u0438\u0442\u0435 \u043d\u0430 \u0425\u0430\u043c\u0443\u0440\u0430\u043f\u0438.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-mesopotamia';
+    const approved = blogs.filter(b => b.status === 'approved' && b.slug !== currentSlug).sort(() => Math.random() - 0.5).slice(0, 5);
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u0414\u0440\u0435\u0432\u0435\u043d \u0415\u0433\u0438\u043f\u0435\u0442: \u0417\u0435\u043c\u044f\u0442\u0430 \u043d\u0430 \u0444\u0430\u0440\u0430\u043e\u043d\u0438\u0442\u0435', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Ancient-Egypt-banner.jpg', link: './blog-post-Ancient-Egypt.html', date: '17.07.2026\u0433.' },
+            { title: '\u041f\u0440\u0430\u0438\u0441\u0442\u043e\u0440\u0438\u044f\u0442\u0430 \u043d\u0430 \u0411\u044a\u043b\u0433\u0430\u0440\u0438\u044f', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Prehistory-Bulgaria-banner.jpg', link: './blog-post-Prehistory-Bulgaria.html', date: '17.07.2026\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+
+</body>
+</html>

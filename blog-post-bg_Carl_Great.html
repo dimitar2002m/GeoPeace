@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карл Велики: Императорът, който промени Европа - Geopeace</title> 
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 0;
+            margin-bottom: 22px;
+            list-style: none;
+        }
+
+        .article-body ul li {
+            margin-bottom: 28px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body ul li h3 {
+            font-size: 19px;
+            margin: 0 0 8px 0;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--red);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+
+        .toc-list a .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--red);
+            opacity: 0.5;
+            font-weight: 700;
+            min-width: 22px;
+        }
+
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--red);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .ornament {
+            text-align: center;
+            color: var(--red);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        .lang-selector {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 13px;
+            cursor: pointer;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--red);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-carl-great">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Carl Great- banner.jfif" alt="Карл Велики">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Карл Велики: Императорът, който промени Европа</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>11 Юни 2026</span>
+            <span class="dot">&bull;</span>
+            <span>7 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Представете си време преди повече от 1200 години, когато Европа била разделена на много малки кралства, които често воювали помежду си. В това време се появил един изключителен владетел, който успял да обедини голяма част от континента и да създаде огромна империя. Това е историята на <strong>Карл Велики</strong> &mdash; човекът, който променил лицето на средновековна Европа завинаги.</p>
+
+            <h3 id="koj" data-i18n="t3">Кой е бил Карл Велики?</h3>
+
+            <p data-i18n="t4">Карл Велики (на латински Carolus Magnus) е роден около 742 година в семейството на франкските крале. Баща му, Пипин Къси, вече бил могъщ владетел, но Карл надминал дори най-смелите очаквания.</p>
+
+            <p data-i18n="t5">Когато станал крал на франките през 768 година, Карл бил висок и силен мъж &mdash; според историците достигал почти 2 метра височина, което за онова време било наистина впечатляващо! Имал светла коса, живи очи и командващ глас, който карал хората да го слушат с внимание.</p>
+
+           <figure>
+                <img src="./images/posts/Carl Great.jpg" alt="Картата на империята на Карл Велики">
+                <figcaption data-i18n="t6">Карл Велики</figcaption>
+            </figure>
+                        <h3 id="zavoevania" data-i18n="t7">Великите завоевания</h3>
+
+            <ul>
+                <li>
+                    <h3 data-i18n="t8">Разширяването на империята</h3>
+                    <p data-i18n="t9">Карл Велики не се задоволил само с управлението на наследените земи. През следващите 46 години той провел над <strong>50 военни похода</strong>, като постепенно разширил своята империя до невиданни размери. Сред най-важните му завоевания са Саксония (днешна северна Германия), Лангобардското кралство в Италия, части от Испания и Бавария с Австрия.</p>
+                </li>
+                <li>
+                    <h3 data-i18n="t10">Войните със саксонците</h3>
+                    <p data-i18n="t11">Най-драматичната част от военните кампании на Карл били войните със саксонските племена. Саксонците били свирепи воини, които се покланяли на старите германски богове и не искали да приемат християнството. Тази война продължила цели 32 години и показала суровата страна на великия император.</p>
+                </li>
+            </ul>
+
+            <figure>
+                <img src="./images/posts/Карта на Франкската империя 814 г..png" alt="Картата на империята на Карл Велики (814 г.)">
+                <figcaption data-i18n="t12">Империята на Карл Велики в края на управлението му (814 г.)</figcaption>
+            </figure>
+
+            <h3 id="koronacia" data-i18n="t13">Коронацията &mdash; раждането на нова империя</h3>
+
+            <blockquote>„На Коледа, в годината на Господа 800-та, докато кралят се изправяше от молитвата, папа Лъв постави корона на главата му."<br><small style="font-size:14px; opacity:0.7;">&mdash; Анали на франките, 800 г.</small></blockquote>
+
+            <p data-i18n="t14">Най-важният момент в живота на Карл Велики настъпил на <strong>Коледа, 25 декември 800 година</strong>, в базиликата &bdquo;Свети Петър&ldquo; в Рим. Докато Карл се молел, папа Лъв III внезапно поставил на главата му златна корона и го провъзгласил за <strong>&bdquo;Император на римляните&ldquo;</strong>. Западната римска империя била символично възстановена след 324 години прекъсване.</p>
+
+            <figure>
+                <img src="./images/posts/Carl-the_Great.png">
+                <figcaption data-i18n="t15">Коронацията на Карл Велики от папа Лъв III, 25 декември 800 г.</figcaption>
+            </figure>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="renesans" data-i18n="t16">Каролингският ренесанс</h3>
+
+            <p data-i18n="t17">Карл Велики не бил само воин &mdash; той бил и голям покровител на образованието и културата. При неговото управление започнал така нареченият <strong>Каролингски ренесанс</strong> &mdash; период на културно и интелектуално възраждане в Западна Европа.</p>
+
+            <ul>
+                <li>
+                    <h3 data-i18n="t18">Реформи в образованието</h3>
+                    <p data-i18n="t19">Карл заповядал да се създадат училища при всички манастири и катедрали. Привличал учени от цяла Европа към двора си в Аахен, стандартизирал писмеността и наредил копирането на хиляди древни ръкописи, спасявайки безценни антични текстове за поколенията.</p>
+                </li>
+                <li>
+                    <h3 data-i18n="t20">Дворцовата академия</h3>
+                    <p data-i18n="t21">В столицата Аахен Карл създал истинска академия, където най-образованите хора на епохата обсъждали философия, теология, математика и астрономия. Самият император, въпреки че не умеел да пише, бил страстен любител на знанието и лично участвал в тези дискусии.</p>
+                </li>
+            </ul>
+
+            <h3 id="upravlenie" data-i18n="t22">Управлението на империята</h3>
+
+            <p data-i18n="t23">Управлението на толкова огромна територия било предизвикателство дори за Карл Велики. Той създал ефективна административна система: империята била разделена на <strong>графства</strong>, управлявани от графове, а по границите били назначени <strong>маркграфове</strong> с военни функции. За контрол изпращал специални пратеници &mdash; <strong>&bdquo;missi dominici&ldquo;</strong> &mdash; които обикаляли империята и проверявали изпълнението на заповедите му.</p>
+
+            <figure>
+                <img src="./images/posts/Piacter.jpg" alt="Дворецът в Аахен" style="max-width:480px;">
+                <figcaption data-i18n="t24">Дворцовата капела в Аахен &mdash; символ на управлението на Карл Велики.</figcaption>
+            </figure>
+
+            <h3 id="nasledstvo" data-i18n="t25">Наследството на Карл Велики</h3>
+
+            <p data-i18n="t26">Когато Карл Велики починал през 814 година в Аахен, той оставил зад себе си империя, обхващаща територии от днешна Франция до Германия, от Северна Италия до Дания. След смъртта му, според <strong>Договора от Верден (843 г.)</strong>, империята била разделена между внуците му на три части, от които израснали бъдещите Франция, Германия и части от Италия.</p>
+
+            <p data-i18n="t27">Въпреки разпада, наследството му оцеляло: бил създаден моделът за европейската империя, заложени били основите на средновековното образование, утвърдено било християнството в Централна Европа и постепенно се оформил идеалът за европейско единство.</p>
+
+            <h3 id="zakluchianie" data-i18n="t28">Заключение</h3>
+
+            <p data-i18n="t29">Карл Велики заслужено носи титлата &bdquo;Велики&ldquo;. Той не само завладял огромни територии, но и създал основите на европейската цивилизация. Неговата империя може да се е разпаднала, но идеите му за единна Европа, образование и културно развитие продължават да вдъхновяват хората и днес. Този забележителен владетел ни показва, че истинското величие не се измерва само с военните победи, а и със способността да се създаде нещо трайно и значимо за бъдещите поколения.</p>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#koj"><span class="toc-num">1</span>Кой е Карл Велики?</a></li>
+                    <li><a href="#zavoevania"><span class="toc-num">2</span>Великите завоевания</a></li>
+                    <li><a href="#koronacia"><span class="toc-num">3</span>Коронацията</a></li>
+                    <li><a href="#renesans"><span class="toc-num">4</span>Каролингски ренесанс</a></li>
+                    <li><a href="#upravlenie"><span class="toc-num">5</span>Управлението</a></li>
+                    <li><a href="#nasledstvo"><span class="toc-num">6</span>Наследството</a></li>
+                    <li><a href="#zakluchianie"><span class="toc-num">7</span>Заключение</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Кога Карл Велики е коронован за император?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) 25 декември 768 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) 25 декември 800 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) 25 декември 814 г.</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u041a\u0430\u0440\u043b \u0412\u0435\u043b\u0438\u043a\u0438 \u0435 \u043a\u043e\u0440\u043e\u043d\u043e\u0432\u0430\u043d \u043d\u0430 25 \u0434\u0435\u043a\u0435\u043c\u0432\u0440\u0438 800 \u0433.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0411) 25 \u0434\u0435\u043a\u0435\u043c\u0432\u0440\u0438 800 \u0433.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-charlemagne';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u0424\u0440\u0435\u043d\u0441\u043a\u0430\u0442\u0430 \u0440\u0435\u0432\u043e\u043b\u044e\u0446\u0438\u044f: \u043a\u043e\u0433\u0430\u0442\u043e \u0441\u0432\u0435\u0442\u044a\u0442 \u0441\u0435 \u043f\u0440\u0435\u043e\u0431\u044a\u0440\u043d\u0430', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/French revolution picture.jpg', link: './Blog_post-_French_revolution.html', date: '20.06.2024\u0433.' },
+            { title: '\u0412\u0430\u0441\u0438\u043b \u041b\u0435\u0432\u0441\u043a\u0438: \u0416\u0438\u0432\u043e\u0442 \u0438 \u0418\u0434\u0435\u0438', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/\u0411\u0430\u043d\u0435\u0440 - \u0412\u0430\u0441\u0438\u043b \u041b\u0435\u0432\u0441\u043a\u0438.jpg', link: './blog-post-Vasil-Levski.html', date: '21.02.2026\u0433.' },
+            { title: '\u0421\u0442\u0430\u043c\u0431\u043e\u043b\u043e\u0432: \u0414\u0438\u043a\u0442\u0430\u0442\u043e\u0440 \u0438\u043b\u0438 \u043c\u043e\u0434\u0435\u0440\u043d\u0438\u0437\u0430\u0442\u043e\u0440?', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/stambolov.jpg', link: './Blog-post-Stambolov.html', date: '20.12.2024\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+// ── ПРЕВОД ── (обработва се централно от navbar.js)
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+</body>
+</html>

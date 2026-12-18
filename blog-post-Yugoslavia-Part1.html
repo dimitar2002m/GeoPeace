@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кралство Югославия: От обединение до окупация (Част 1) - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209; --paper: #faf8f3; --cream: #f2ede0; --gold: #b8860b; --gold-light: #d4a42a;
+            --red: #8b1a1a; --muted: #7a6f5e; --border: #e0d8c8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+        .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+        .term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+        .term-box p { font-size: 15px; margin-bottom: 0; color: #2a2218; }
+        .next-part-box { margin: 40px 0 10px; padding: 24px 28px; background: var(--cream); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 0 6px 6px 0; }
+        .next-part-box .label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+        .next-part-box h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+        .next-part-box p { margin-bottom: 0; font-size: 15px; }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.2s, transform 0.2s; }
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+        .quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; transition: all 0.2s ease; }
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); transition: transform 0.2s; cursor: pointer; }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-info { flex: 1; }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; transition: width 0.1s linear; width: 0%; }
+        .ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-yugoslavia-part-1">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<div class="article-hero">
+    <img src="./images/posts/Yugoslavia-Part1-banner.jpg" alt="Кралство Югославия">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Кралство Югославия: От обединение до окупация (Част 1)</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>19 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>7 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">В края на Първата световна война на Балканите се ражда нова държава &ndash; обединение на южнославянски народи, мечтаещи за обща бъдеще. Само две десетилетия по-късно обаче тази млада държава е разкъсана от една от най-мащабните войни в човешката история. Как се стига от радостта на обединението до трагедията на окупацията? Нека проследим тази история хронологично.</p>
+
+            <h3 id="suzdavane" data-i18n="t3">Създаването на Кралството на сърби, хървати и словенци</h3>
+
+            <p data-i18n="t4">Кралството на сърби, хървати и словенци е създадено след края на <strong>Първата световна война</strong>, през <strong>1918 г.</strong> Това обединение е резултат от националистически движения в региона, търсещи начин да създадат по-голяма и силна държава, способна да защити интересите на южнославянските народи. Новата държава е монархия под управлението на династията <strong>Караджорджевич</strong>, със столица <strong>Белград</strong>.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="kralstvo-yugoslaviya" data-i18n="t5">Трансформацията в Кралство Югославия</h3>
+
+            <p data-i18n="t6">През <strong>1929 г.</strong> крал <strong>Александър I</strong> променя името на държавата на <strong>Кралство Югославия</strong>, за да засили общия южнославянски дух и да смекчи етническите напрежения между отделните народи. Въпреки усилията на краля обаче, вътрешните конфликти между различните етнически групи не изчезват и остават значителен проблем за стабилността на държавата &ndash; напрежение, което ще изиграе роля и в бъдещите изпитания пред страната.</p>
+
+            <h3 id="hitler-konteкst" data-i18n="t7">Хитлер и амбициите му на Балканите</h3>
+
+            <p data-i18n="t8">Адолф Хитлер, като лидер на нацистка Германия, е известен със своите агресивни външнополитически стратегии през 30-те и 40-те години на XX век. Неговата амбиция за разширяване на германското влияние в Европа довежда до множество конфликти, включително и с Югославия. През <strong>1941 г.</strong>, на фона на вече бушуващата Втора световна война, Германия се стреми да укрепи влиянието си на Балканите &ndash; Хитлер вижда в контрола над Югославия стратегически важен геополитически мост към Гърция и Средиземно море.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="triстранен-pakt" data-i18n="t9">Опитът за съюз: Тристранният пакт</h3>
+
+            <p data-i18n="t10">Първоначално Хитлер се опитва да постигне съюз с Югославия чрез дипломатически средства. Влиянието на Оста &ndash; съюзът между Германия, Италия и Япония &ndash; се разпространява все по-осезаемо на Балканите, и през <strong>март 1941 г.</strong> югославското правителство подписва <strong>Тристранния пакт</strong>, присъединявайки се официално към силите на Оста. Това решение обаче среща силна вътрешна опозиция сред населението и армията.</p>
+
+            <h3 id="prevrat" data-i18n="t11">Преврат и последици</h3>
+
+            <p data-i18n="t12">На <strong>27 март 1941 г.</strong> в Югославия избухва преврат, воден от про-британски и антинацистки настроени офицери. . Те свалят регента княз Павел Караджорджевич, който дотогава фактически управлява страната от името на малолетния крал Петър II, и обявяват 17-годишния монарх за пълнолетен. Новото правителство, оглавено от генерал Душан Симович, се оттегля от дотогавашната политика на сближаване с Оста, което предизвиква яростната реакция на Хитлер. Германският диктатор решава да предприеме военна операция срещу Югославия, а само дни по-късно страната е нападната от силите на Германия и нейните съюзници. </p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="invaziya" data-i18n="t13">Военната инвазия и капитулацията</h3>
+
+            <p data-i18n="t14">На <strong>6 април 1941 г.</strong> Германия, заедно със съюзниците си Италия и Унгария, започва военна инвазия в Югославия. Операцията е светкавично бърза &ndash; Югославия капитулира само след <strong>11 дни</strong>, на <strong>17 април 1941 г.</strong> Страната е разделена между окупационните сили, което допълнително усилва вътрешното напрежение и поставя основите на едно от най-значимите съпротивителни движения в цяла Европа през Втората световна война.</p>
+
+            <div class="term-box">
+                <span class="term-label">Историческа значимост</span>
+                <span class="term-name">Дългосрочните последици</span>
+                <p>Разпадането на страната по време на нацистката окупация засилва етническите напрежения, чиито отражения ще усетим и десетилетия по-късно &ndash; включително в събитията, които ще проследим във втората част на тази статия.</p>
+            </div>
+
+            <div class="next-part-box">
+                <div class="label">Следва</div>
+                <h4>Част 2: Социалистическа Югославия &ndash; Възходът и разпадът</h4>
+                <p>В следващата статия проследяваме как след Втората световна война Югославия се възражда като социалистическа федерация под Йосип Броз Тито, разрива си със Сталин, годините на просперитет &ndash; и трагичния разпад на държавата в началото на 90-те години.</p>
+            </div>
+
+        </article>
+    </main>
+
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#suzdavane"><span class="toc-num">1</span>Създаването (1918 г.)</a></li>
+                    <li><a href="#kralstvo-yugoslaviya"><span class="toc-num">2</span>Кралство Югославия (1929 г.)</a></li>
+                    <li><a href="#hitler-konteкst"><span class="toc-num">3</span>Хитлер и Балканите</a></li>
+                    <li><a href="#triстранен-pakt"><span class="toc-num">4</span>Тристранният пакт</a></li>
+                    <li><a href="#prevrat"><span class="toc-num">5</span>Преврат</a></li>
+                    <li><a href="#invaziya"><span class="toc-num">6</span>Инвазията и капитулацията</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Кога капитулира Кралство Югославия пред нацистка Германия?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) 6 април 1941 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) 17 април 1941 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) 27 март 1941 г.</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u042e\u0433\u043e\u0441\u043b\u0430\u0432\u0438\u044f \u043a\u0430\u043f\u0438\u0442\u0443\u043b\u0438\u0440\u0430 \u0441\u043b\u0435\u0434 11 \u0434\u043d\u0438, \u043d\u0430 17 \u0430\u043f\u0440\u0438\u043b 1941 \u0433.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0411) 17 \u0430\u043f\u0440\u0438\u043b 1941 \u0433.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-yugoslavia-part-1';
+    const approved = blogs.filter(b => b.status === 'approved' && b.slug !== currentSlug).sort(() => Math.random() - 0.5).slice(0, 5);
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u041f\u044a\u0442\u044f\u0442 \u043a\u044a\u043c \u0412\u0442\u043e\u0440\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043e\u0432\u043d\u0430 \u0432\u043e\u0439\u043d\u0430 (\u0427\u0430\u0441\u0442 1)', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/WWII-Part1-banner.jpg', link: './blog-post-WWII-Part1.html', date: '16.07.2026\u0433.' },
+            { title: '\u0412\u0442\u043e\u0440\u0430\u0442\u0430 \u0441\u0432\u0435\u0442\u043e\u0432\u043d\u0430 \u0432\u043e\u0439\u043d\u0430: \u0425\u043e\u0434 \u0438 \u043a\u0440\u0430\u0439 (\u0427\u0430\u0441\u0442 2)', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/WWII-Part2-banner.jpg', link: './blog-post-WWII-Part2.html', date: '16.07.2026\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+
+</body>
+</html>

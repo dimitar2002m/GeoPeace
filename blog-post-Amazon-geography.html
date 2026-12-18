@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Амазонка – Зеленото сърце на планетата и нейните тайни - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <style>
+        :root {
+            --ink:           #0d1f0f;
+            --paper:         #f6faf7;
+            --cream:         #eaf4ec;
+            --green:         #11c882;
+            --green-dark:    #0a9e67;
+            --green-deep:    #004d40;
+            --muted:         #5a7260;
+            --border:        #d4e8da;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--green-deep);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--green);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--green);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover { color: var(--green); }
+
+        .lang-pill {
+            background: var(--green);
+            color: var(--green-deep);
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        /* ── HERO BANNER ── */
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5) saturate(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13,31,15,0.95) 0%, rgba(13,31,15,0.35) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--green);
+            color: var(--green-deep);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--green);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--green); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* ── ARTICLE ── */
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #1a2e1c;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--green);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 22px;
+            margin-bottom: 22px;
+        }
+
+        .article-body ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #1a2e1c;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--green);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        /* ── VIDEO / PUZZLE ── */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 35px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        .puzzle-wrap {
+            margin: 35px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .puzzle-wrap iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            display: block;
+        }
+
+        /* ── SHARE STRIP ── */
+        .share-strip {
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .share-strip p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0 5px;
+            font-family: 'Source Serif 4', serif;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .share-btn:hover { opacity: 0.85; }
+        .share-btn.facebook { background: #1877f2; color: #fff; }
+        .share-btn.twitter  { background: #000; color: #fff; }
+
+        /* ── SIDEBAR ── */
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--green-deep);
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        /* ── QUIZ ── */
+        .quiz-question {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--ink);
+        }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--green); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong   { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-btn:disabled { cursor: default; transform: none; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .quiz-nav {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        /* ── RECOMMENDED ── */
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--green-dark);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .rec-post-date {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        /* ── TAGS ── */
+        .tag-pill {
+            display: inline-block;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            color: var(--green-deep);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 20px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .tag-pill:hover { background: var(--green); color: var(--green-deep); }
+
+        /* ── SOURCES ── */
+        .sources-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sources-list li {
+            font-size: 13px;
+            color: var(--muted);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-style: italic;
+        }
+
+        .sources-list li:last-child { border-bottom: none; }
+
+        /* ── PROGRESS BAR ── */
+        .reading-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--green);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ── DIVIDER ── */
+        .ornament {
+            text-align: center;
+            color: var(--green);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--green-deep);
+            border-top: 3px solid var(--green);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--green);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--green); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-amazon-geography">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- HEADER -->
+<div id="geopeace-navbar"></div>
+<script src="js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Amazonka.jpg" alt="Река Амазонка">
+    <div class="hero-overlay">
+        <span class="hero-category">География</span>
+        <h1 class="hero-title" data-i18n="t1">Амазонка – Зеленото сърце на планетата и нейните тайни</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">•</span>
+            <span>12 Януари 2025</span>
+            <span class="dot">•</span>
+            <span>6 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <!-- ARTICLE -->
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Когато говорим за Амазонка, първото нещо, което изниква в съзнанието ни е джунглата – гъста, мистериозна и пълна с живот. Но знаете ли, че реката Амазонка е не само най-дългата река в света (спорейки за това първенство с Нил), но и една от най-важните екосистеми на нашата планета?</p>
+
+            <figure>
+                <img src="./images/posts/amazonr.jpg" alt="Общ план на река Амазонка">
+                <figcaption data-i18n="t3">Снимка: Общ план на река Амазонка</figcaption>
+            </figure>
+
+            <h3 data-i18n="t4">Най-пълноводната река в света</h3>
+            <p data-i18n="t5">Амазонка не е просто река. Тя е артерията на живота за Южна Америка и цялата Земя. Нейният принос за екологичния баланс, културното наследство и глобалната климатична стабилност е безценен.</p>
+
+            <h3 data-i18n="t6">Дължина, мощ и значение</h3>
+            <p data-i18n="t7">Река Амазонка е най-голямата в света по обем на водата и има най-големия водосборен басейн, който обхваща <strong>девет държави</strong> в Южна Америка: Бразилия, Перу, Колумбия, Венецуела, Еквадор, Боливия, Гвиана, Суринам и Френска Гвиана. Тя излива в Атлантическия океан повече вода, отколкото следващите седем най-големи реки взети заедно!</p>
+            <p data-i18n="t8">Със своята дължина (около 7062 км) тя пресича континента, създавайки уникален климат и среда за невероятно биоразнообразие.</p>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t9">Биоразнообразие и застрашени видове</h3>
+            <p data-i18n="t10">Долината на Амазонка е дом на над 10% от всички известни видове на планетата. Там могат да се срещнат:</p>
+            <ul>
+                <li>Над 40 000 вида растения.</li>
+                <li>Над 4 000 вида птици и бозайници.</li>
+                <li>Около 3 000 вида риби (включително Пиранята и розовият речен делфин).</li>
+            </ul>
+            <p data-i18n="t11">Този регион е критичен за глобалния климат, тъй като амазонската джунгла абсорбира огромни количества въглероден диоксид, поради което я наричаме <em>„Белите дробове на Земята"</em>.</p>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t12">Видео: Тайните на Амазонка</h3>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/_xHxGw7ZZ8w?si=tqRybwwZRirrTpiW"
+                    title="Тайните на Амазонка"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+            </div>
+
+            <h3 data-i18n="t13">Екологични заплахи</h3>
+            <p data-i18n="t14">За съжаление, Амазонка е под сериозна заплаха от обезлесяване (заради дърводобив и животновъдство), незаконно златодобив и климатични промени. Опазването на тази екосистема е глобален приоритет.</p>
+
+            <h3 data-i18n="t15">Заключение</h3>
+            <p data-i18n="t16">Амазонка не е просто река. Тя е артерията на живота за Южна Америка и цялата Земя. Нейният принос за екологичния баланс, културното наследство и глобалната климатична стабилност е безценен. От нас зависи дали този невероятен природен феномен ще продължи да бъде източник на вдъхновение и живот за бъдещите поколения.</p>
+
+            <h3 data-i18n="t17">Интерактивен пъзел 🧩</h3>
+            <div class="puzzle-wrap">
+                <iframe src="https://www.jigsawplanet.com/?rc=play&pid=256ed6c062bf&view=iframe" allowfullscreen></iframe>
+            </div>
+
+            <div class="share-strip">
+                <p data-i18n="t18">Хареса ли ти статията? Сподели я!</p>
+                <button class="share-btn facebook"><i class="fab fa-facebook-f"></i> Сподели във Facebook</button>
+                <button class="share-btn twitter"><i class="fab fa-x-twitter"></i> Сподели в X</button>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- QUIZ -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Проверете знанията си</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question" id="quiz-question"></p>
+                <div id="quiz-options"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+                <div class="quiz-nav" id="quiz-nav"></div>
+            </div>
+        </div>
+
+        <!-- RECOMMENDED -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Още по темата</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <!-- TAGS -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Категории и Тагове</div>
+            <div class="sidebar-block-body" style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a href="#" class="tag-pill">Екология</a>
+                <a href="#" class="tag-pill">География</a>
+                <a href="#" class="tag-pill">Южна Америка</a>
+                <a href="#" class="tag-pill">Биоразнообразие</a>
+                <a href="#" class="tag-pill">Заплахи</a>
+            </div>
+        </div>
+
+        <!-- SOURCES -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Използвана литература</div>
+            <div class="sidebar-block-body">
+                <ul class="sources-list">
+                    <li>National Geographic: The Amazon.</li>
+                    <li>WWF: Amazon River Basin.</li>
+                    <li>Световна енциклопедия.</li>
+                </ul>
+            </div>
+        </div>
+
+    </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace · Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// ── ЧЕТЕНЕ ПРОГРЕС ──
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -article.getBoundingClientRect().top);
+    document.getElementById('readingProgress').style.width = Math.min(100, (scrolled / total) * 100) + '%';
+});
+
+// ── ВИКТОРИНА (многостъпкова) ──
+const questions = [
+    {
+        text: "Кой е основният принос на Амазонската джунгла за глобалния климат?",
+        options: [
+            { key: 'a', text: "Произвежда повечето от световния кислород." },
+            { key: 'b', text: "Абсорбира огромни количества въглероден диоксид." },
+            { key: 'c', text: "Създава всички валежи в Южна Америка." }
+        ],
+        correct: 'b'
+    },
+    {
+        text: "Колко държави обхваща водосборният басейн на Амазонка?",
+        options: [
+            { key: 'a', text: "6 държави" },
+            { key: 'b', text: "3 държави" },
+            { key: 'c', text: "9 държави" }
+        ],
+        correct: 'c'
+    },
+    {
+        text: "Кой от изброените видове НЕ се среща в Амазонка?",
+        options: [
+            { key: 'a', text: "Розов речен делфин и пираня" },
+            { key: 'b', text: "Тигър" },
+            { key: 'c', text: "Хипопотам" }
+        ],
+        correct: 'b'
+    }
+];
+
+let currentQ = 0;
+
+function loadQuestion(index) {
+    const q = questions[index];
+    document.getElementById('quiz-question').textContent = `${index + 1}. ${q.text}`;
+    document.getElementById('quiz-options').innerHTML = q.options.map(o => `
+        <button class="quiz-btn" onclick="checkQuiz(this, '${o.key}', '${q.correct}')" data-key="${o.key}">
+            ${o.key.toUpperCase()}) ${o.text}
+        </button>`).join('');
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'none';
+    fb.textContent = '';
+    document.getElementById('quiz-nav').textContent = `Въпрос ${index + 1} от ${questions.length}`;
+}
+
+function checkQuiz(btn, key, correct) {
+    document.querySelectorAll('.quiz-btn').forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+
+    if (key === correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '✅ Верен отговор! Браво!';
+    } else {
+        btn.classList.add('wrong');
+        document.querySelector(`.quiz-btn[data-key="${correct}"]`).classList.add('correct');
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '❌ Грешен отговор. Правилният е маркиран в зелено.';
+    }
+
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ < questions.length) {
+            loadQuestion(currentQ);
+        } else {
+            document.getElementById('quiz-question').textContent = '🎉 Край! Благодарим за участието!';
+            document.getElementById('quiz-options').innerHTML = '';
+            document.getElementById('quiz-feedback').style.display = 'none';
+            document.getElementById('quiz-nav').textContent = '';
+        }
+    }, 2500);
+}
+
+// ── ПРЕПОРЪЧАНИ ПУБЛИКАЦИИ ──
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-amazon';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug && b.link && b.link !== '#')
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '„Амазонка: Светът на 500 племена, скрити сред джунглата“', category: 'Култура и история', image: 'images/posts/tribes.jpg', link: './blog-post-Tribes-geography.html', date: '15.12.2024г.' },
+            { title: 'Стамболов в историческото огледало: Диктатор или модернизатор?', category: 'История', image: 'images/posts/stambolov.jpg', link: './Blog-post-Stambolov.html', date: '20.12.2024г.' },
+            { title: 'От ледници до руди: Географският облик на Швеция', category: 'География', image: 'images/posts/Stockholm.jpg', link: './blog-post-Sweden.html', date: '21.02.2026г.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Без заглавие';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.link || '#';
+        return recPostHTML(title, p.category || 'Публикация', image, link, p.date || '');
+    }).join('');
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return `
+    <a class="rec-post" href="${link}">
+        <img src="${image}" alt="${title}" onerror="this.style.background='#eaf4ec';this.removeAttribute('src')">
+        <div class="rec-post-info">
+            <div class="rec-post-cat">${category}</div>
+            <div class="rec-post-title">${title}</div>
+            <div class="rec-post-date">${date}</div>
+        </div>
+    </a>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => { loadQuestion(0); loadRecommended(); });
+</script>
+
+</body>
+</html>

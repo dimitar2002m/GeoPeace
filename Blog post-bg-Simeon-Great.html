@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цар Симеон Велики: Златният век на България - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .article-body h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--red);
+            margin: 28px 0 10px;
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 0;
+            margin-bottom: 22px;
+            list-style: none;
+        }
+
+        .article-body ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-size: 10px;
+            top: 6px;
+        }
+
+        .article-body ol {
+            padding-left: 22px;
+            margin-bottom: 22px;
+        }
+
+        .article-body ol li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--red);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #fff8e8, #fdf3d0);
+            border: 1px solid var(--gold);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            padding: 18px 22px;
+            margin: 24px 0;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+        .fact-box strong { color: var(--gold); }
+
+        .territory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .territory-item {
+            background: var(--cream);
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 14px;
+            border-left: 3px solid var(--red);
+        }
+
+        .territory-item strong { display: block; color: var(--red); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+
+        .toc-list a .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--red);
+            opacity: 0.5;
+            font-weight: 700;
+            min-width: 22px;
+        }
+
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--red);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .ornament {
+            text-align: center;
+            color: var(--red);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        .lang-selector {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 13px;
+            cursor: pointer;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--red);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+            .territory-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-simeon-veliki">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Simeon Great.jpg" alt="Цар Симеон Велики" onerror="this.style.background='#2a1a09'">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Цар Симеон Велики — златният век на България</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>18 Юни 2026</span>
+            <span class="dot">&bull;</span>
+            <span>8 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Представете си средновековна България &mdash; държава, която не само воюва успешно с могъщата Византийска империя, но и се превръща в <strong>най-великия културен център на славянския свят</strong>. Всичко това се случва при управлението на един изключителен владетел &mdash; цар Симеон I Велики. Неговото царуване се нарича <strong>„Златният век"</strong> на България и по право.</p>
+
+            <div class="fact-box">
+                <strong>&#9733; Интересен факт:</strong> Симеон е първият български владетел, който носи титлата „цар", а не „княз". Това показва колко силна и важна е станала България по негово време.
+            </div>
+
+            <h3 id="koj" data-i18n="t3">Кой беше цар Симеон?</h3>
+
+            <p data-i18n="t4">Цар Симеон I Велики (864–927 г.) е един от най-великите български владетели в историята. Той управлява България в периода <strong>893–927 г.</strong> и превръща страната в най-могъщата сила на Балканския полуостров. Симеон не е само успешен военачалник, но и образован човек, който обича книгите и науката.</p>
+
+            <h3 id="detstvo" data-i18n="t5">Детството и образованието на Симеон</h3>
+
+            <p data-i18n="t6">Симеон е син на княз Борис I, който покръства българите. За разлика от по-големия си брат Владимир, Симеон получава отлично образование в <strong>Константинопол</strong> (днешен Истанбул). Там той изучава:</p>
+
+            <ul>
+                <li><strong>Богословие</strong> — науката за религията</li>
+                <li><strong>Философия</strong> — мъдростта за живота</li>
+                <li><strong>Реторика</strong> — изкуството да говориш убедително</li>
+                <li><strong>Гръцка литература</strong> — най-добрите книги от онова време</li>
+            </ul>
+
+            <p data-i18n="t7">Заради отличното си образование Симеон получава прякора <strong>„Полугрък"</strong>, което означава, че познава гръцката култура толкова добре, колкото българската.</p>
+
+            <h3 id="car" data-i18n="t8">Как Симеон става цар?</h3>
+
+            <p data-i18n="t9">Първоначално Симеон е предназначен за монашески живот, а не за управление на държавата. Историческите обстоятелства обаче променят съдбата му и го извеждат на българския престол.</p>
+
+            <ol>
+                <li>Владимир се опитва да върне езичеството и отмени християнството в България.</li>
+                <li>Боярите се възмущават, тъй като вече са приели новата вяра.</li>
+                <li>Владимир е свален от власт и заменен от Симеон.</li>
+                <li>Симеон става княз през 893 г. &mdash; в началото на 20-те си години.</li>
+            </ol>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="vojni" data-i18n="t10">Войните със Византия</h3>
+
+            <p data-i18n="t11">Симеон води множество войни срещу могъщата Византийска империя и постига блестящи победи.</p>
+
+            <h4>Първата война (894–896 г.)</h4>
+            <p data-i18n="t12">Войната започва заради търговски спор. Византийците местят българските търговци от Константинопол в друг град и им налагат по-високи данъци. Симеон не може да търпи това и обявява война.</p>
+
+            <blockquote>Битката при Булгарофигон (896 г.) е една от най-славните български победи. Симеон разбива византийската армия толкова решително, че императорът е принуден да плаща данък на България и да признае силата на българската държава.</blockquote>
+
+            <h4>Втората война (913–927 г.)</h4>
+            <p data-i18n="t13">По времето на тази война Симеон постига най-големите си успехи: завладява голяма част от Балканския полуостров, стига до стените на Константинопол и приема титлата <strong>„цар на българите и ромеите"</strong>.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="kultura" data-i18n="t14">Златният век на българската култура</h3>
+
+            <p data-i18n="t15">При Симеон България преживява истински културен разцвет. Преслав се превръща в една от най-красивите столици в Европа.</p>
+
+            <h4>Преслав — новата столица</h4>
+            <ul>
+                <li><strong>Златната църква</strong> — украсена с мозайки и скъпоценни камъни</li>
+                <li><strong>Царският дворец</strong> — с великолепни зали и градини</li>
+                <li><strong>Библиотеки</strong> — пълни с хиляди ръкописи</li>
+            </ul>
+
+            <h4>Книжовната школа</h4>
+            <p data-i18n="t16">В Преслав работят най-добрите учени от онова време:</p>
+            <ul>
+                <li><strong>Константин Преславски</strong> — превежда важни религиозни книги</li>
+                <li><strong>Йоан Екзарх</strong> — пише „Шестоднев", една от първите научни книги на старобългарски</li>
+                <li><strong>Черноризец Храбър</strong> — създава „За буквите", защитавайки славянската писменост</li>
+            </ul>
+
+            <p data-i18n="t17">Благодарение на Симеон <strong>кирилицата</strong> се утвърждава като българска азбука, създават се стотици нови книги на български език и България става <em>културен център за всички славяни</em>.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="darjava" data-i18n="t18">Държавата на Симеон</h3>
+
+            <p data-i18n="t19">При цар Симеон България достига <strong>най-голямата си територия в историята</strong>:</p>
+
+            <div class="territory-grid">
+                <div class="territory-item"><strong>На север</strong>до река Дунав</div>
+                <div class="territory-item"><strong>На юг</strong>до Егейско море</div>
+                <div class="territory-item"><strong>На изток</strong>до Черно море</div>
+                <div class="territory-item"><strong>На запад</strong>до Адриатическо море</div>
+            </div>
+
+            <p data-i18n="t20">Това означава, че България контролира цяла днешна България, голяма част от Румъния, почти цяла Сърбия и части от Гърция, Албания и Северна Македония.</p>
+
+            <h3 id="nasledstvo" data-i18n="t21">Наследството на Симеон</h3>
+
+            <p data-i18n="t22">Цар Симеон умира през <strong>927 г.</strong>, но неговото наследство остава завинаги.</p>
+
+            <h4>В политиката</h4>
+            <ul>
+                <li>Доказва, че България може да се бори с най-силните империи</li>
+                <li>Утвърждава царската титла за българските владетели</li>
+                <li>Създава основите на средновековната българска държава</li>
+            </ul>
+
+            <h4>В културата</h4>
+            <ul>
+                <li>Превръща България в „Третия Рим" на културата</li>
+                <li>Създава традицията на българската книжнина</li>
+                <li>Прави кирилицата символ на славянската цивилизация</li>
+            </ul>
+
+            <h3 id="zakluchianie" data-i18n="t23">Защо Симеон е „Велики"?</h3>
+
+            <p data-i18n="t24">Симеон заслужава прякора „Велики", защото съчетава в себе си рядкото единство на воин и мислител:</p>
+
+            <ul>
+                <li><strong>Военен гений</strong> — никога не губи важна битка</li>
+                <li><strong>Мъдър управник</strong> — създава силна и богата държава</li>
+                <li><strong>Покровител на културата</strong> — прави България център на просвещението</li>
+                <li><strong>Визионер</strong> — мечтае за българска империя и почти я осъществява</li>
+            </ul>
+
+            <blockquote>Цар Симеон Велики остава в историята като владетелят, който прави България велика сила и я поставя на картата на средновековна Европа. Неговото време се нарича „златен век", защото тогава българите постигат най-големите си успехи във войната, политиката и културата.</blockquote>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#koj"><span class="toc-num">1</span>Кой беше Симеон?</a></li>
+                    <li><a href="#detstvo"><span class="toc-num">2</span>Детство и образование</a></li>
+                    <li><a href="#car"><span class="toc-num">3</span>Как става цар?</a></li>
+                    <li><a href="#vojni"><span class="toc-num">4</span>Войните с Византия</a></li>
+                    <li><a href="#kultura"><span class="toc-num">5</span>Златният век</a></li>
+                    <li><a href="#darjava"><span class="toc-num">6</span>Държавата</a></li>
+                    <li><a href="#nasledstvo"><span class="toc-num">7</span>Наследството</a></li>
+                    <li><a href="#zakluchianie"><span class="toc-num">8</span>Защо е „Велики"?</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Коя титла носи Симеон I за пръв път в българската история?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) Княз</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) Цар</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Император</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div style="font-size:13px;color:var(--muted);font-style:italic;">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// ── ЧЕТЕНЕ ПРОГРЕС ──
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+// ── ВИКТОРИНА ──
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '✅ Вярно! Симеон I е първият български владетел с титла „цар".';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '❌ Не е вярно. Правилният отговор е Б) Цар.';
+    }
+}
+
+// ── ПРЕПОРЪЧАНИ ──
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-Simeon-Veliki';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    const fallback = [
+        { title: 'Карл Велики: Императорът, който промени Европа', category: 'История', image: 'images/posts/Carl Great- banner.jfif', link: './blog-post-bg_Carl_Great_html.html', date: '20.12.2024г.' },
+        { title: 'Френската революция: когато светът се преобърна', category: 'История', image: 'images/posts/French revolution picture.jpg', link: './Blog-post-french-revolution.html', date: '20.06.2024г.' },
+        { title: 'Стамболов: Диктатор или модернизатор?', category: 'История', image: 'images/posts/stambolov.jpg', link: './Blog-post-Stambolov.html', date: '20.12.2024г.' },
+    ];
+
+    const list = approved.length > 0 ? approved.map(p => ({
+        title: p.title || p.bg?.title || 'Без заглавие',
+        category: p.category || 'Публикация',
+        image: p.image || 'images/posts/default.jpg',
+        link: p.link && p.link !== '#' ? p.link : (p.slug ? './' + p.slug + '.html' : '#'),
+        date: p.date || ''
+    })) : fallback;
+
+    container.innerHTML = list.map(p =>
+        `<a class="rec-post" href="${p.link}">
+            <img src="${p.image}" alt="${p.title}" onerror="this.style.background='#e8e0d0';this.removeAttribute('src')">
+            <div class="rec-post-info">
+                <div class="rec-post-cat">${p.category}</div>
+                <div class="rec-post-title">${p.title}</div>
+                <div class="rec-post-date">${p.date}</div>
+            </div>
+        </a>`
+    ).join('');
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">Няма категории.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        `<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='#fff'" onmouseout="this.style.background='var(--cream)';this.style.color='var(--ink)'">#${c}</a>`
+    ).join('');
+}
+
+// ── ПРЕВОД ── (обработва се централно от navbar.js)
+document.addEventListener('DOMContentLoaded', () => {
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    loadRecommended();
+    loadCategories(blogs);
+});
+</script>
+
+</body>
+</html>

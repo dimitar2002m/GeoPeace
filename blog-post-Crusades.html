@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кръстоносните походи: Свещена война или жажда за власт? - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--ink);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--gold-light);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover { color: var(--gold-light); }
+
+        .lang-pill {
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        /* ── HERO BANNER ── */
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2a1f12, #1a1209);
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            filter: brightness(0.5) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* ── ARTICLE ── */
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .article-body h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--red);
+            margin: 30px 0 12px;
+        }
+
+        .article-body ul {
+            padding-left: 22px;
+            margin-bottom: 22px;
+        }
+
+        .article-body ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body strong { color: var(--ink); }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--gold);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        .share-strip {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .share-strip p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .share-btn {
+            border: none;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #fff;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .share-btn.facebook { background: #3b5998; }
+        .share-btn.twitter { background: #111; }
+
+        /* ── SIDEBAR ── */
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        /* ── QUIZ ── */
+        .quiz-question {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--ink);
+        }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--gold); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ── RECOMMENDED ── */
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .rec-post-date {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        /* ── PROGRESS BAR ── */
+        .reading-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ── DIVIDER ── */
+        .ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--gold);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-crusades">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- HEADER -->
+<div id="geopeace-navbar"></div>
+<script src="js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Crusades.jpg" alt="Кръстоносните походи" onerror="this.style.display='none'">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Кръстоносните походи: Свещена война или жажда за власт?</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">•</span>
+            <span>30 Юни 2026</span>
+            <span class="dot">•</span>
+            <span>7 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <!-- ARTICLE -->
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Кръстоносните походи представляват едни от най-драматичните и противоречиви събития в средновековната история. Между XI и XIII век хиляди европейци се отправят на дълъг и опасен път към Светите земи, движени от религиозни убеждения, жажда за приключения и мечти за богатство.</p>
+
+            <h3 data-i18n="t3">Какво са кръстоносните походи?</h3>
+            <p data-i18n="t4">Кръстоносните походи са серия от <strong>военни експедиции</strong>, организирани главно от западноевропейските християни между 1095 и 1291 година. Основната им цел е била да се отвоюват Светите земи, особено Йерусалим, от мюсюлманското управление.</p>
+            <p data-i18n="t5">Терминът „кръстоносец" произлиза от практиката участниците да носят <strong>кръст върху дрехите си</strong> като символ на тяхната свещена мисия. Тези експедиции не са били просто военни кампании – те са представлявали сложно преплитане на религиозни, политически и икономически мотиви.</p>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t6">Причините за започването на походите</h3>
+
+            <h4>Религиозните мотиви</h4>
+            <p data-i18n="t7">Основната причина за започването на кръстоносните походи е <strong>призивът на византийския император Алексий I Комнин</strong> за помощ срещу селджукските турци. През 1095 година папа Урбан II отговаря на този призив с историческата си реч в Клермон, Франция.</p>
+            <p data-i18n="t8">Папата обещава <strong>пълно опрощение на греховете</strong> на всички, които ще участват в походите. Това е изключително привлекателно предложение за средновековните християни, които вярват, че по този начин ще си осигурят място в рая.</p>
+
+            <h4>Политическите и икономическите фактори</h4>
+            <p data-i18n="t9">Освен религиозните мотиви, кръстоносните походи са движени и от:</p>
+            <ul>
+                <li><strong>Желанието за разширяване на папската власт</strong> в Източна Европа и Близкия изток</li>
+                <li><strong>Търговските интереси</strong> на италианските морски републики като Венеция и Генуа</li>
+                <li><strong>Възможността за придобиване на нови земи</strong> от страна на европейската аристокрация</li>
+                <li><strong>Необходимостта от канализиране на агресията</strong> на военната класа в Европа</li>
+            </ul>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t10">Основните кръстоносни походи</h3>
+
+            <h4>Първият кръстоносен поход (1096–1099)</h4>
+            <p data-i18n="t11">Първият поход е най-успешният от военна гледна точка. След дълъг и труден марш през Анатолия, кръстоносците успяват да <strong>превземат Йерусалим през 1099 година</strong>. Това води до създаването на четири кръстоносни държави:</p>
+            <ul>
+                <li><strong>Йерусалимското кралство</strong></li>
+                <li><strong>Княжество Антиохия</strong></li>
+                <li><strong>Графство Едеса</strong></li>
+                <li><strong>Графство Триполи</strong></li>
+            </ul>
+                <figure>
+                    <img src="images/posts/First Crusade.jfif" style="width:100%">
+                    <figcaption style="text-align: center;" data-i18n="t12">Първи кръстоносен поход 1095-1099 г. <b style="color:green">Успешен поход</b></figcaption>
+                </figure>
+            <h4>Вторият кръстоносен поход (1147–1149)</h4>
+            <p data-i18n="t13">Организиран като отговор на падането на Едеса през 1144 година, вторият поход е <strong>пълен неуспех</strong>. Водени от френския крал Луи VII и германския император Конрад III, кръстоносците претърпяват тежки загуби и не постигат значителни резултати.</p>
+
+            <h4>Третият кръстоносен поход (1189–1192)</h4>
+            <p data-i18n="t14">Известен като <strong>„Походът на царете"</strong>, третият поход е отговор на превземането на Йерусалим от Саладин през 1187 година. В него участват три от най-могъщите европейски владетели:</p>
+            <ul>
+                <li><strong>Ричард Лъвското сърце</strong> (Англия)</li>
+                <li><strong>Филип II Август</strong> (Франция)</li>
+                <li><strong>Фридрих I Барбароса</strong> (Свещена римска империя)</li>
+            </ul>
+            <p data-i18n="t15">Въпреки че не успяват да си върнат Йерусалим, кръстоносците постигат важни дипломатически успехи.</p>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t16">Последствията от кръстоносните походи</h3>
+
+            <h4>Културният обмен</h4>
+            <p data-i18n="t17">Кръстоносните походи водят до <strong>интензивен културен обмен</strong> между Изтока и Запада. Европейците се запознават с:</p>
+            <ul>
+                <li><strong>Нови научни знания</strong> в областта на математиката, медицината и астрономията</li>
+                <li><strong>Технологични иновации</strong> като компаса и барута</li>
+                <li><strong>Нови стоки и продукти</strong> като подправки, коприна и захар</li>
+            </ul>
+
+            <h4>Икономическите промени</h4>
+            <p data-i18n="t18">Походите стимулират <strong>развитието на търговията</strong> между Европа и Близкия изток. Италианските морски републики се превръщат в могъщи търговски сили, а европейската икономика започва да се възстановява от раннофеодалната криза.</p>
+
+            <h4>Политическите последици</h4>
+            <p data-i18n="t19">Кръстоносните походи имат дълготрайни политически последствия:</p>
+            <ul>
+                <li><strong>Отслабване на Византийската империя</strong>, особено след Четвъртия кръстоносен поход (1204)</li>
+                <li><strong>Укрепване на папската власт</strong> в Западна Европа</li>
+                <li><strong>Засилване на антагонизма</strong> между християнския и мюсюлманския свят</li>
+            </ul>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t20">Противоречивото наследство</h3>
+            <p data-i18n="t21">Днес кръстоносните походи се разглеждат като <strong>сложно историческо явление</strong> с противоречиво наследство. От една страна, те допринасят за културния и икономически прогрес на Европа. От друга страна, те са свързани с религиозна нетърпимост, насилие и разрушения.</p>
+            <p data-i18n="t22">Важно е да разбираме кръстоносните походи в контекста на тяхното време, като същевременно признаваме техните негативни последици. Те остават <strong>важен урок за опасностите от религиозния фанатизъм</strong> и необходимостта от толерантност и взаимно разбиране между различните култури и религии.</p>
+            <p data-i18n="t23">Изучаването на кръстоносните походи ни помага да разберем по-добре сложността на историческите процеси и важността на критичното мислене при анализа на миналото.</p>
+
+            <div class="share-strip">
+                <p data-i18n="t24">Хареса ли ти статията? Сподели я!</p>
+                <button class="share-btn facebook"><i class="fab fa-facebook-f"></i> Сподели във Facebook</button>
+                <button class="share-btn twitter"><i class="fab fa-x-twitter"></i> Сподели в X</button>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- QUIZ -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">През коя година кръстоносците превземат Йерусалим за пръв път?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) 1087 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) 1099 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) 1147 г.</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- RECOMMENDED -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace · Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// ── ЧЕТЕНЕ ПРОГРЕС ──
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+// ── ВИКТОРИНА ──
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '✅ Вярно! Йерусалим е превзет през 1099 г.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '❌ Не е вярно. Правилната година е 1099 г.';
+    }
+}
+
+// ── ПРЕПОРЪЧАНИ ПУБЛИКАЦИИ ──
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-crusades';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug && b.link && b.link !== '#')
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: 'Стамболов в историческото огледало: Диктатор или модернизатор?', category: 'История', image: 'images/posts/stambolov.jpg', link: './Blog-post-Stambolov.html', date: '20.12.2024г.' },
+            { title: 'Васил Левски: Живот, Идеи и Наследство', category: 'История', image: 'images/posts/Банер - Васил Левски.jpg', link: './blog-post-Vasil-Levski.html', date: '21.02.2026г.' },
+            { title: 'Френската революция: когато светът се преобърна', category: 'История', image: 'images/posts/French revolution picture.jpg', link: './Blog-post-french-revolution.html', date: '20.06.2024г.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Без заглавие';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.link || '#';
+        return recPostHTML(title, p.category || 'Публикация', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return `
+    <a class="rec-post" href="${link}">
+        <img src="${image}" alt="${title}" onerror="this.style.background='#e8e0d0';this.removeAttribute('src')">
+        <div class="rec-post-info">
+            <div class="rec-post-cat">${category}</div>
+            <div class="rec-post-title">${title}</div>
+            <div class="rec-post-date">${date}</div>
+        </div>
+    </a>`;
+}
+
+// ── КАТЕГОРИИ ──
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">Няма категории.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c => `
+        <a href="index.html" style="
+            background: var(--cream); border: 1px solid var(--border);
+            padding: 5px 13px; border-radius: 20px; font-size: 12px;
+            font-weight: 600; color: var(--ink); text-decoration: none;
+            letter-spacing: 0.5px; transition: all 0.2s;
+        " onmouseover="this.style.background='var(--gold)';this.style.color='var(--ink)'"
+           onmouseout="this.style.background='var(--cream)';this.style.color='var(--ink)'"
+        >#${c}</a>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+
+</body>
+</html>

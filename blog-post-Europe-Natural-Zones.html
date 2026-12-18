@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Природните зони в Европа - Geopeace</title>
+<link rel="stylesheet" href="css/bootstrap.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1a1209; --paper:#faf8f3; --cream:#f2ede0; --gold:#b8860b; --gold-light:#d4a42a; --red:#8b1a1a; --muted:#7a6f5e; --border:#e0d8c8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+.article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+.article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+.hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+.hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+.hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+.hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+.hero-meta .dot { opacity: 0.4; }
+.page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+.article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+.article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+.article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+.article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+.term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+.term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+.term-box p { font-size: 15px; margin-bottom: 0; }
+.sidebar { position: sticky; top: 90px; }
+.sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+.sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+.sidebar-block-body { padding: 20px; }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { border-bottom: 1px solid var(--border); }
+.toc-list li:last-child { border-bottom: none; }
+.toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.toc-list a:hover { color: var(--red); }
+.toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+.quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+.quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; }
+.quiz-btn:hover { border-color: var(--red); background: var(--cream); }
+.quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+.quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+.quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+.rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+.rec-post:last-child { border-bottom: none; }
+.rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+.rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+.reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; width: 0%; }
+.ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+@media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+</style></head>
+<body data-i18n-slug="blog-post-europe-natural-zones">
+<div class="reading-progress" id="readingProgress"></div>
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+<div class="article-hero">
+<img src="./images/posts/Europe-Natural-Zones-banner.jpg" alt="Природните зони в Европа">
+<div class="hero-overlay">
+<span class="hero-category">География</span>
+<h1 class="hero-title">Природните зони в Европа</h1>
+<div class="hero-meta"><img src="./images/other/avatar2.png" alt="Автор"><span class="author-name">Димитър Манолов</span><span class="dot">&bull;</span><span>23 Юли 2026</span><span class="dot">&bull;</span><span>8 мин. четене</span></div>
+</div></div>
+<div class="page-layout">
+<main><article class="article-body">
+
+<p>От заснежената тундра на Скандинавския север до маслиновите горички на Средиземноморския юг, континентът Европа предлага изненадващо разнообразие от природни пейзажи на сравнително малка площ. Това разнообразие се дължи на подредбата на континента в ясно различими <strong>природни зони</strong>.</p>
+
+<h3 id="tundra">Тундрата</h3>
+<p>В най-северните части на континента - Исландия и северните брегове на Скандинавския полуостров - климатът е твърде суров за истински гори. Тук се простира <strong>тундрата</strong> - зона с ниска растителност (мъхове, лишеи, ниски храсти), студени зими и кратко хладно лято, в която земята под повърхността остава замръзнала за по-голямата част от годината.</p>
+
+<div class="ornament">&#10022; &#10022; &#10022;</div>
+
+<h3 id="taiga">Тайгата</h3>
+<p>Южно от тундрата, в Скандинавия и европейската част на Русия, се простира <strong>тайгата</strong> - обширни иглолистни гори от бор, смърч и ела, приспособени да издържат на дълги, студени зими. Това е най-голямата гориста зона на континента.</p>
+
+<h3 id="shirokolistni">Смесени и широколистни гори</h3>
+<p>По-голямата част от Западна и Централна Европа - включително Франция, Германия и части от България - попада в зоната на <strong>смесените и широколистни гори</strong>, с умерен климат, достатъчно валежи през цялата година, и характерни дървесни видове като дъб, бук и габър.</p>
+
+<div class="term-box">
+<span class="term-label">Ново понятие</span>
+<span class="term-name">Природна зона</span>
+<p>Обширна географска област с относително еднакъв климат, почви, растителност и животински свят, образувана в резултат от взаимодействието на географска ширина, разстояние от океана и надморска височина.</p>
+</div>
+
+<div class="ornament">&#10022; &#10022; &#10022;</div>
+
+<h3 id="stepi">Степите</h3>
+<p>В по-сухите източни части на континента - Украйна и югоизточна Русия - широколистните гори отстъпват място на <strong>степите</strong> - обширни треви равнини с малко дървесна растителност, но с изключително плодородни почви (черноземи), които правят региона една от най-важните житници на Европа.</p>
+
+<h3 id="sredizemnomorska">Средиземноморската зона</h3>
+<p>На юг, около бреговете на Средиземно море (Испания, Италия, Гърция, южните части на Балканите), климатът се променя драстично - горещи, сухи лета и меки, влажни зими създават <strong>средиземноморска растителност</strong>, приспособена да устоява на летните суши - вечнозелени храсти, маслинови и лозови насаждения.</p>
+
+<div class="ornament">&#10022; &#10022; &#10022;</div>
+
+<h3 id="planinska-zonalnost">Планинската зоналност</h3>
+<p>Освен хоризонталните природни зони, планинските вериги на Европа - Алпите, Пиренеите, Карпатите, Рило-Родопският масив - показват и <strong>вертикална зоналност</strong>: с покачване на надморската височина широколистните гори отстъпват на иглолистни, после на алпийски ливади, и накрая на голи скали и вечни снегове по най-високите върхове.</p>
+
+<h3 id="zakluchenie">Заключение</h3>
+<p>Природните зони на Европа - от тундрата на север до Средиземноморието на юг - отразяват изключителното климатично и географско разнообразие на континента. Разбирането на тази зоналност помага да разберем защо различните части на Европа изглеждат толкова различно и защо предлагат толкова разнообразни условия за живот, земеделие и природа.</p>
+
+</article></main>
+<aside class="sidebar">
+<div class="sidebar-block"><div class="sidebar-block-title">&#10022; Съдържание</div><div class="sidebar-block-body"><ul class="toc-list">
+<li><a href="#tundra"><span class="toc-num">1</span>Тундрата</a></li>
+<li><a href="#taiga"><span class="toc-num">2</span>Тайгата</a></li>
+<li><a href="#shirokolistni"><span class="toc-num">3</span>Широколистните гори</a></li>
+<li><a href="#stepi"><span class="toc-num">4</span>Степите</a></li>
+<li><a href="#sredizemnomorska"><span class="toc-num">5</span>Средиземноморската зона</a></li>
+<li><a href="#planinska-zonalnost"><span class="toc-num">6</span>Планинската зоналност</a></li>
+<li><a href="#zakluchenie"><span class="toc-num">7</span>Заключение</a></li>
+</ul></div></div>
+<div class="sidebar-block"><div class="sidebar-block-title">&#10022; Мини викторина</div><div class="sidebar-block-body">
+<p class="quiz-question">Коя природна зона се намира най-близо до Северния полюс?</p>
+<div id="quiz-options">
+<button class="quiz-btn" onclick="checkQuiz(this, true)">А) Тундра</button>
+<button class="quiz-btn" onclick="checkQuiz(this, false)">Б) Тайга</button>
+<button class="quiz-btn" onclick="checkQuiz(this, false)">В) Степ</button>
+</div><div class="quiz-feedback" id="quiz-feedback"></div>
+</div></div>
+<div class="sidebar-block"><div class="sidebar-block-title">&#10022; Препоръчани</div><div class="sidebar-block-body" id="recommended-posts"><div class="rec-empty">Зареждане...</div></div></div>
+<div class="sidebar-block"><div class="sidebar-block-title">&#10022; Категории</div><div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div></div>
+<div class="sidebar-block" id="geopeace-glossary"></div>
+</aside></div>
+<footer><div class="foot-logo">GEOPEACE</div><p>&copy; 2026 Geopeace &middot; Димитър Манолов</p></footer>
+<script>
+window.addEventListener('scroll', () => { const a=document.querySelector('.article-body'); if(!a)return; const r=a.getBoundingClientRect(); const t=a.offsetHeight-window.innerHeight; const s=Math.max(0,-r.top); document.getElementById('readingProgress').style.width=Math.min(100,(s/t)*100)+'%'; });
+function checkQuiz(btn, correct) {
+document.querySelectorAll('.quiz-btn').forEach(b=>b.disabled=true);
+const fb=document.getElementById('quiz-feedback'); fb.style.display='block';
+if(correct){btn.classList.add('correct');fb.style.background='#e8f5e9';fb.style.color='#2e7d32';fb.textContent='Вярно! Тундрата е най-северната природна зона.';}
+else{btn.classList.add('wrong');document.querySelectorAll('.quiz-btn').forEach(b=>{if(b.onclick.toString().includes('true'))b.classList.add('correct');});fb.style.background='#fdecea';fb.style.color='#c62828';fb.textContent='Не е вярно. Правилният отговор е А) Тундра.';}
+}
+function loadRecommended(){
+const c=document.getElementById('recommended-posts'); const blogs=JSON.parse(localStorage.getItem('blogs'))||[];
+const a=blogs.filter(b=>b.status==='approved'&&b.slug!=='blog-post-europe-natural-zones').sort(()=>Math.random()-0.5).slice(0,5);
+if(a.length===0){c.innerHTML='<div class="rec-empty">Зареждане...</div>';return;}
+c.innerHTML=a.map(p=>{const t=p.title||p.bg?.title||'Без заглавие';const i=p.image||'images/posts/default.jpg';const l=p.slug?'post.html?slug='+p.slug:'#';return '<a class="rec-post" href="'+ (p.link&&p.link!=='#'?p.link:l) +'"><img src="'+i+'" alt="'+t+'" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')"><div><div class="rec-post-cat">'+(p.category||'')+'</div><div class="rec-post-title">'+t+'</div><div class="rec-post-date">'+(p.date||'')+'</div></div></a>';}).join('');
+const cats=[...new Set(blogs.filter(b=>b.status==='approved').map(b=>b.category).filter(Boolean))];
+document.getElementById('categories-block').innerHTML=cats.map(c=>'<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;">#'+c+'</a>').join('');
+}
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+</body></html>

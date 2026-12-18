@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>„Амазонка: Светът на 500 племена, скрити сред джунглата“ - Geopeace</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    
+    <style>
+        /* Навигация */
+        /* Навигация */
+        /* CSS Variables: Задаване на плътно бяла тема */
+        :root {
+            --bg-color: #ffffff; 
+            --text-color: #333333;
+            --header-bg: #ffffff; 
+            --link-color: #333333;
+            --link-hover: #4a90e2;
+            --border-color: #cccccc;
+            --title-color: #333333; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* ************************************** */
+        /* ** HEADER AND NAVIGATION STYLES ** */
+        /* ************************************** */
+        header {
+            background-color: var(--header-bg);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--title-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--link-color);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover {
+            background-color: var(--link-hover);
+            color: var(--bg-color);
+        }
+
+        /* Dropdown стилове */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--bg-color);
+            min-width: 200px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--link-color);
+            font-weight: 500;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--link-hover);
+            color: var(--bg-color);
+        }
+
+        /* Хамбургер стилове */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1100;
+            margin-left: 15px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 5px 0;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn {
+            /* Запазени стилове */
+            background: none;
+            border: 2px solid var(--link-color);
+            padding: 8px 16px;
+            cursor: pointer;
+            color: var(--link-color);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: var(--link-color);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        select#language {
+            /* Запазени стилове */
+            padding: 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* ************************************** */
+        /* ** МОБИЛНИ УСТРОЙСТВА (КОРЕКЦИЯ) ** */
+        /* ************************************** */
+        @media (max-width: 768px) {
+            
+            /* Хамбургерът се показва */
+            .hamburger {
+                display: flex;
+            }
+            
+            /* Скриваме навигационния списък по подразбиране */
+            nav ul {
+                display: none; /* КЛЮЧОВА ПРОМЯНА: Скрит по подразбиране */
+                flex-direction: column;
+                position: absolute;
+                top: 65px; 
+                left: 0;
+                width: 100%;
+                background-color: var(--header-bg);
+                border-top: 1px solid var(--border-color);
+                padding: 20px 0; 
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+
+            /* Показваме списъка при активен хамбургер */
+            nav ul.active {
+                display: flex;
+            }
+
+            nav li {
+                margin: 0; 
+                text-align: center;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            nav li:last-child {
+                border-bottom: none;
+            }
+
+            nav a {
+                font-size: 18px;
+                padding: 12px;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                border: none;
+                min-width: 100%;
+                transform: none;
+                opacity: 1;
+                padding-left: 0;
+            }
+
+            /* Премахваме display: block, тъй като в мобилен се управлява само от JS/active */
+            .dropdown-content.show {
+                display: block; 
+            }
+
+            .dropdown-content a {
+                 /* Корекция на стила на линковете в dropdown-а на мобилен */
+                 padding-left: 40px; 
+                 text-align: left;
+                 font-size: 16px;
+            }
+            .mobile-extra {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-extra {
+    display: block;
+    text-align: center;
+  }
+
+  .mobile-extra select,
+  .mobile-extra button {
+    width: 80%;
+    margin: 10px auto;
+    display: block;
+  }
+
+  .header-right,
+  select[name="language"] {
+    display: none;
+  }
+}
+        }
+        /* Глобални променливи за цветове (Amazon/Nature Theme) */
+        :root {
+            --primary-color: #007bff; 
+            --amazon-green: #11c882; /* Свежо зелено за акценти */
+            --header-color: #004d40; /* Тъмно зелено за заглавия */
+            --secondary-bg: #f8f9fa; /* Светлосив фон */
+            --border-color: #e9ecef;
+            --text-color: #333;
+            --header-color: #004d40; /* Тъмно зелено за навигацията */
+            --secondary-color: #f8f9fa; /* Светъл фон */
+            --dark-text: #212529; /* Тъмен текст */
+            --accent-color: #ffc107; /* Жълт акцент */
+    }
+    
+
+        body {
+    padding-top: 56px; /* За да не скрие фиксираната навигация съдържанието */
+}
+
+/* Стил за елементите на навигацията */
+.navbar-nav .nav-link {
+    color: white !important; /* Уверете се, че текстът е бял */
+    transition: color 0.3s, background-color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--amazon-green) !important; /* Зелен цвят при hover/active */
+    /* Ако искате фон при активен/hover елемент, добавете: */
+    /* background-color: rgba(255, 255, 255, 0.1); */
+    border-radius: 5px;
+}
+
+.dropdown-menu {
+    background-color: var(--header-color); /* Фон на падащото меню като на header-а */
+    border: none;
+}
+
+.dropdown-menu .dropdown-item {
+    color: white !important;
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item.active {
+    background-color: var(--amazon-green);
+    color: var(--dark-text) !important;
+}
+
+        /* Секция Статия */
+        .article {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+            padding: 30px;
+        }
+
+        .article h1 {
+            color: var(--header-color); 
+            font-weight: 700;
+            border-bottom: 3px solid var(--amazon-green); 
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Стилове за Подзаглавията (H6) - Зелената черта */
+        .article h6 {
+            color: var(--amazon-green); 
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-left: 15px;
+            border-left: 5px solid var(--amazon-green); /* ВАШАТА ЗЕЛЕНА ЧЕРТА */
+            font-size: 1.3rem; 
+        }
+        
+        .article p {
+            font-size: 1.15rem; 
+            line-height: 1.75; 
+        }
+
+        /* Странична Лента (Sidebar/Widgets) */
+        .widget {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        
+        .widget-title {
+            color: var(--header-color);
+            font-weight: 600;
+            font-size: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        /* Препоръчани публикации със снимки */
+        .recommended-post-item {
+            display: flex; 
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+        .recommended-post-item:hover {
+            background-color: #f0fff0; 
+        }
+        .recommended-post-item:last-child {
+            border-bottom: none; 
+        }
+        .recommended-post-img {
+            width: 60px; 
+            height: 60px;
+            object-fit: cover; 
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        .recommended-post-title a {
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .recommended-post-title a:hover {
+            color: var(--amazon-green); 
+        }
+        
+        /* Адаптивност на iframe */
+        .responsive-iframe-container {
+          position: relative;
+          width: 100%;
+          padding-bottom: 66.66%; /* 16:9 Aspect Ratio за видео */
+          height: auto;
+          margin-bottom: 0.5rem;
+          overflow: hidden;
+        
+        }
+        
+        /* НОВ СТИЛ: Пъзел в основната колона (Full Width Jigsaw) */
+        .jigsaw-full-width-container {
+            position: relative;
+            width: 100%;
+            /* Компенсираме заглавието на JigsawPlanet */
+            padding-bottom: calc(100% + 50px); 
+            height: 0;
+            overflow: hidden;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .jigsaw-full-width-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Стилове за викторината */
+        #quiz-options button {
+            text-align: left;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: black;
+            white-space: normal;
+        }
+
+          
+    
+    /* Правим рамката зелена, за да е в тон с темата */
+    border-color: var(--amazon-green--) !important;
+    
+    /* Премахваме синия фон при нормално състояние */
+    background-color: transparent !important;
+    
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+#quiz-options button:hover:not(:disabled) {
+    /* 2. ЗЕЛЕН АКЦЕНТ: Добавяме светло зелен фон при посочване */
+    background-color: #e9f7ef !important; 
+    border-color: var(--amazon-green) !important;
+    
+}
+
+/* Стил за вече натиснат (верен) отговор */
+#quiz-options button.btn-success {
+    background-color: var(--amazon-green) !important; 
+    color: white !important; /* Бял текст върху зелен фон */
+}
+/* Стил за вече натиснат (грешен) отговор */
+#quiz-options button.btn-danger {
+    background-color: #dc3545 !important; 
+    color: white !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <div id="geopeace-navbar"></div>
+<script src="js/navbar.js"></script>
+
+    <main class="container py-5">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article class="article">
+                    <h1 class="mb-4">„Амазонка: Светът на 500 племена, скрити сред джунглата“</h1>
+
+                    <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+                        <img src="images/other/avatar2.png" alt="Автор" class="rounded-circle me-3"
+                            style="width: 50px; height: 50px; object-fit: cover;">
+                        <div>
+                            <p class="mb-0 fw-bold">Автор: Димитър Манолов</p>
+                            <small class="text-muted">Публикувано на: 12.01.2025г. | Категория: География</small>
+                        </div>
+                    </div>
+
+                    <figure class="text-center">
+                        <img src="images/posts/amazonia-civilization.jpg" class="img-fluid rounded mb-2"
+                            alt="Член на племето Екуана">
+                        <figcaption class="text-muted">Снимка: Член на племето Екуана</figcaption>
+                    </figure>
+
+                    <h6>Вълшебният свят на Амазонка</h6>
+
+                    <p>Амазонската джунгла е дом на 400–500 различни племена, разпределени в девет южноамерикански държави. Тези племена живеят в хармония с природата, като използват гората за храна, подслон и лекарства. Общото население на индианските народи в региона е около 1,5 милиона души, като почти 900 000 от тях живеят в Бразилия.</p>
+
+                    <figure class="text-center">
+                        <img src="images/posts/amazonr.jpg" alt="Амазонка" class="img-fluid rounded shadow-sm">
+                        <figcaption class="text-muted">Снимка: Общ план на река Амазонка</figcaption>
+                    </figure>
+
+                    <p>В Амазонка се говорят над 300 различни езика, много от които са уникални за едно-единствено племе. Традициите, ритуалите и начинът на живот варират значително – от земеделие и риболов до номадски лов и събирачество.</p>
+
+                    <h6>Дължина, мощ и значение</h6>
+
+                    <p>Река Амазонка е най-голямата в света по обем на водата и има най-големия водосборен басейн, който
+                        обхваща **девет държави** в Южна Америка: Бразилия, Перу, Колумбия, Венецуела, Еквадор, Боливия,
+                        Гвиана, Суринам и Френска Гвиана. Тя излива в Атлантическия океан повече вода, отколкото
+                        следващите седем най-големи реки взети заедно!
+                        <p>Със своята дължина (около 7062 км) тя пресича континента, създавайки уникален климат и
+                            среда за невероятно биоразнообразие.</p>
+
+                        <h6>Биоразнообразие и застрашени видове</h6>
+
+                        <p>Долината на Амазонка е дом на над 10% от всички известни видове на планетата. Там могат да се
+                            срещнат: </p>
+                        <ul>
+                            <li>Над 40 000 вида растения.</li>
+                            <li>Над 4 000 вида птици и бозайници.</li>
+                            <li>Около 3 000 вида риби (включително Пиранята и розовият речен делфин).</li>
+                        </ul>
+                        <p>Този регион е критичен за глобалния климат, тъй като амазонската джунгла абсорбира огромни
+                            количества въглероден диоксид, поради което я наричаме "Белите дробове на Земята".</p>
+
+                        <h6>Видео: Тайните на Амазонка</h6>
+                        <div class="responsive-iframe-container">
+                            <iframe src="https://www.youtube.com/embed/_xHxGw7ZZ8w?si=tqRybwwZRirrTpiW"
+                                title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+
+                        <h6>Екологични заплахи</h6>
+
+                        <p>За съжаление, Амазонка е под сериозна заплаха от обезлесяване (заради дърводобив и
+                            животновъдство), незаконно златодобив и климатични промени. Опазването на тази екосистема е
+                            глобален приоритет.</p>
+
+                        <h6 style="color: red; border-color: red;"><b>Заключение</b></h6>
+
+                        <p>Амазонка не е просто река. Тя е артерията на живота за Южна Америка и цялата Земя. Нейният
+                            принос за екологичния баланс, културното наследство и глобалната климатична стабилност е
+                            безценен. От нас зависи дали този невероятен природен феномен ще продължи да бъде източник на
+                            вдъхновение и живот за бъдещите поколения.</p>
+
+                        <div class="mt-4 pt-3 border-top text-center">
+                            <p class="fw-bold mb-2">Хареса ли ти статията? Сподели я!</p>
+                            <button class="btn btn-primary btn-sm me-2"><i class="fab fa-facebook-f me-1"></i> Сподели
+                                във Facebook</button>
+                            <button class="btn btn-info btn-sm text-white"><i class="fab fa-twitter me-1"></i> Сподели в
+                                X (Twitter)</button>
+                        </div>
+
+                </article>
+
+                <div class="mt-5 p-4 widget text-center">
+                    <h3 class="widget-title mb-3">Завършете с интерактивен пъзел 🧩</h3>
+                    <p class="text-muted">Тествайте уменията си за бързина и внимание!</p>
+                    
+                    <div class="jigsaw-full-width-container"> 
+                        <iframe src="https://www.jigsawplanet.com/?rc=play&amp;pid=256ed6c062bf&amp;view=iframe" style="width:100%;height:600px" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Проверете знанията си! 🧠</h4>
+                    <div id="quiz-container">
+                        <p class="fw-bold" id="quiz-question"></p>
+                        <div id="quiz-options" class="d-grid gap-2">
+                            </div>
+                        <p id="quiz-feedback" class="mt-3"></p>
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Още по темата 📖</h4>
+
+                    <div class="list-group list-group-flush">
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/biome.jpg" alt="Биоми" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Защо джунглата е важна за климата?</a>
+                                <small class="d-block text-muted">Екология</small>
+                            </div>
+                        </div>
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/tribes.jpg" alt="Местни племена" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Местните племена в басейна на Амазонка</a>
+                                <small class="d-block text-muted">Култура и история</small>
+                            </div>
+                        </div>
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/piranha.jpg" alt="Пираня" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Пиранята: Факти и митове</a>
+                                <small class="d-block text-muted">Биология</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Категории и Тагове 🏷️</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill bg-success">Екология</span>
+                        <span class="badge rounded-pill bg-info text-dark">География</span>
+                        <span class="badge rounded-pill bg-primary">Южна Америка</span>
+                        <span class="badge rounded-pill bg-warning text-dark">Биоразнообразие</span>
+                        <span class="badge rounded-pill bg-danger">Заплахи</span>
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Използвана литература 📚</h4>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item bg-white px-0">National Geographic: The Amazon.</li>
+                        <li class="list-group-item bg-white px-0">WWF: Amazon River Basin.</li>
+                        <li class="list-group-item bg-white px-0">Световна енциклопедия.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Geopeace. Всички права запазени!</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const questions = [
+            {
+                text: "Кой е основният принос на Амазонската джунгла за глобалния климат?",
+                options: {
+                    // Текстът на отговорите остава непроменен за този въпрос
+                    a: "Произвежда повечето от световния кислород.", 
+                    b: "Абсорбира огромни количества въглероден диоксид.",
+                    c: "Създава всички валежи в Южна Америка."
+                },
+                correct: "b"
+            },
+            {
+                text: "Какво е характерно за водосборния басейн на река Амазонка?",
+                options: {
+                    // Текстът на отговорите остава непроменен за този въпрос
+                    a: "Преминава през 6 държави",
+                    b: "Преминава през 3 държави",
+                    c: "Преминава през 9 държави"
+                },
+                correct: "c" 
+            },
+            {
+                text: "Кой от изброените видове НЕ се среща в Амазонка?",
+                options: {
+                    // 1. Форматираме отговорите като HTML списък (подточки)
+                    a: "<ul><li>Розов речен делфин</li><li>Пираня</li></ul>", 
+                    b: "Тигър",
+                    c: "Хипопотам"
+                },
+                correct: "c"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        const questionElement = document.getElementById('quiz-question');
+        const optionsElement = document.getElementById('quiz-options');
+        const feedbackElement = document.getElementById('quiz-feedback');
+
+        function loadQuestion(index) {
+            const q = questions[index];
+            questionElement.textContent = `${index + 1}. ${q.text}`;
+            optionsElement.innerHTML = '';
+            feedbackElement.textContent = '';
+
+            for (const key in q.options) {
+                const button = document.createElement('button');
+                button.classList.add('btn', 'btn-outline-primary');
+                // 2. КЛЮЧОВА ПРОМЯНА: Използваме innerHTML, за да може <ul> и <li> да се визуализират
+                button.innerHTML = q.options[key]; 
+                button.dataset.answer = key;
+                button.addEventListener('click', checkAnswer);
+                optionsElement.appendChild(button);
+            }
+        }
+
+        function checkAnswer(event) {
+            const selectedAnswer = event.target.dataset.answer;
+            const correct = questions[currentQuestionIndex].correct;
+
+            // Деактивиране на бутоните
+            Array.from(optionsElement.children).forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.answer === correct) {
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-success'); // Верен отговор
+                } else if (btn.dataset.answer === selectedAnswer) {
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-danger'); // Грешен отговор
+                }
+            });
+
+            if (selectedAnswer === correct) {
+                feedbackElement.textContent = "✅ Верен отговор! Браво!";
+                feedbackElement.style.color = 'green';
+            } else {
+                // При грешен отговор използваме textContent, за да избегнем проблеми с HTML
+                feedbackElement.textContent = `❌ Грешен отговор. Верният е: ${questions[currentQuestionIndex].options[correct]}.`;
+                feedbackElement.style.color = 'red';
+            }
+
+            // Зареждане на следващия въпрос след 2.5 секунди
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    questionElement.textContent = "🎉 Край на викторината! Благодарим за участието!";
+                    optionsElement.innerHTML = '';
+                    feedbackElement.textContent = '';
+                }
+            }, 2500);
+        }
+
+        // Първоначално зареждане
+        loadQuestion(currentQuestionIndex);
+    });
+</script>
+
+<script>
+       // Елементи
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const dropdownBtn = document.getElementById('dropdownBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const loginBtn = document.getElementById('login-btn');
+        const adminLink = document.getElementById('admin-link');
+        
+        // --- 1. ЛОГИКА ЗА ХАМБУРГЕР МЕНЮ ---
+        hamburger.addEventListener('click', () => {
+            // Активира/деактивира хамбургер и мобилното меню
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            // Затваря дропдауна, ако е отворен
+            dropdownMenu.classList.remove('show');
+        });
+
+        // --- 2. ЛОГИКА ЗА ДРОПДАУН МЕНЮ (Други) ---
+        dropdownBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Активира/деактивира дропдаун менюто
+            dropdownMenu.classList.toggle('show');
+        });
+
+        // Затваряне на дропдауна при клик извън него
+        document.addEventListener('click', (e) => {
+            if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+
+        // --- 3. ЛОГИН/ИЗХОД ЛОГИКА (Променена за пренасочване) ---
+        
+        function redirectToLogin(e) {
+             e.preventDefault();
+             // Пренасочване към логин страницата (трябва да я създадете)
+             window.location.href = 'login.html'; 
+        }
+
+        function logout(e) {
+            e.preventDefault(); 
+            localStorage.removeItem('loggedInUser');
+            // Презареждаме, за да обнови бутона
+            window.location.reload(); 
+        }
+
+        function checkLoggedIn() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (loggedInUser) {
+                // Влязъл
+                loginBtn.textContent = 'Изход';
+                loginBtn.removeEventListener('click', redirectToLogin);
+                loginBtn.addEventListener('click', logout);
+                if (adminLink) adminLink.style.display = 'block'; 
+            } else {
+                // Излязъл
+                loginBtn.textContent = 'Вход / Регистрация';
+                loginBtn.removeEventListener('click', logout);
+                loginBtn.addEventListener('click', redirectToLogin);
+                if (adminLink) adminLink.style.display = 'none'; 
+            }
+        }
+        
+        // --- 4. ИНИЦИАЛИЗАЦИЯ ---
+        // Инициализация на потребители (ЗАПАЗЕНА)
+        if (!localStorage.getItem('users')) {
+            const defaultUsers = [{ email: 'dimitar2002man@gmail.com', password: 'password123' }];
+            localStorage.setItem('users', JSON.stringify(defaultUsers));
+        }
+
+        checkLoggedIn();
+        
+        // **ПРЕМАХВАНЕ НА СТАРАТА ЛОГИН ЛОГИКА** (Кодът по-долу е премахнат, защото е излишен):
+        /*
+        const authForm = document.getElementById('auth-form');
+        const switchModeBtn = document.getElementById('switch-mode');
+        //... целият код за модала и формата за вход/регистрация е премахнат
+        */
+    </script>
+
+
+<body>
+
+    
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Начало</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Екосистема</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Племена</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Блог
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="blog-post-Amazon.html">Тайните на джунглата</a></li>
+                            <li><a class="dropdown-item" href="#">Опазване</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Галерия</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Контакти</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <main class="container py-5">
+        <div class="row">
+
+            <div class="col-lg-8">
+                <article class="article">
+                    <h1 class="mb-4">Амазонка – Зеленото сърце на планетата и нейните тайни</h1>
+
+                    <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+                        <img src="images/other/avatar2.png" alt="Автор" class="rounded-circle me-3"
+                            style="width: 50px; height: 50px; object-fit: cover;">
+                        <div>
+                            <p class="mb-0 fw-bold">Автор: Димитър Манолов</p>
+                            <small class="text-muted">Публикувано на: 12.01.2025г. | Категория: География</small>
+                        </div>
+                    </div>
+
+                    <figure class="text-center">
+                        <img src="images/posts/Amazonka.jpg" class="img-fluid rounded mb-2"
+                            alt="Статия изображение- р. Амазонка">
+                        <figcaption class="text-muted">Снимка: Река Амазонка и джунглата</figcaption>
+                    </figure>
+
+                    <h6>Най-пълноводната река в света</h6>
+
+                    <p>Когато говорим за Амазонка, първото нещо, което изниква в съзнанието ни е джунглата – гъста,
+                        мистериозна и пълна с живот. Но знаете ли, че реката Амазонка е не само най-дългата река в света
+                        (спорейки за това първенство с Нил), но и една от най-важните екосистеми на нашата планета?</p>
+
+                    <figure class="text-center">
+                        <img src="images/posts/amazonr.jpg" alt="Амазонка" class="img-fluid rounded shadow-sm">
+                        <figcaption class="text-muted">Снимка: Общ план на река Амазонка</figcaption>
+                    </figure>
+
+                    <p>Амазонка не е просто река. Тя е артерията на живота за Южна Америка и цялата Земя. Нейният
+                        принос за екологичния баланс, културното наследство и глобалната климатична стабилност е
+                        безценен.</p>
+
+                    <h6>Дължина, мощ и значение</h6>
+
+                    <p>Река Амазонка е най-голямата в света по обем на водата и има най-големия водосборен басейн, който
+                        обхваща **девет държави** в Южна Америка: Бразилия, Перу, Колумбия, Венецуела, Еквадор, Боливия,
+                        Гвиана, Суринам и Френска Гвиана. Тя излива в Атлантическия океан повече вода, отколкото
+                        следващите седем най-големи реки взети заедно!
+                        <p>Със своята дължина (около 7062 км) тя пресича континента, създавайки уникален климат и
+                            среда за невероятно биоразнообразие.</p>
+
+                        <h6>Биоразнообразие и застрашени видове</h6>
+
+                        <p>Долината на Амазонка е дом на над 10% от всички известни видове на планетата. Там могат да се
+                            срещнат: </p>
+                        <ul>
+                            <li>Над 40 000 вида растения.</li>
+                            <li>Над 4 000 вида птици и бозайници.</li>
+                            <li>Около 3 000 вида риби (включително Пиранята и розовият речен делфин).</li>
+                        </ul>
+                        <p>Този регион е критичен за глобалния климат, тъй като амазонската джунгла абсорбира огромни
+                            количества въглероден диоксид, поради което я наричаме "Белите дробове на Земята".</p>
+
+                        <h6>Видео: Тайните на Амазонка</h6>
+                        <div class="responsive-iframe-container">
+                            <iframe src="https://www.youtube.com/embed/_xHxGw7ZZ8w?si=tqRybwwZRirrTpiW"
+                                title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                        </div>
+
+                        <h6>Екологични заплахи</h6>
+
+                        <p>За съжаление, Амазонка е под сериозна заплаха от обезлесяване (заради дърводобив и
+                            животновъдство), незаконно златодобив и климатични промени. Опазването на тази екосистема е
+                            глобален приоритет.</p>
+
+                        <h6 style="color: red; border-color: red;"><b>Заключение</b></h6>
+
+                        <p>Амазонка не е просто река. Тя е артерията на живота за Южна Америка и цялата Земя. Нейният
+                            принос за екологичния баланс, културното наследство и глобалната климатична стабилност е
+                            безценен. От нас зависи дали този невероятен природен феномен ще продължи да бъде източник на
+                            вдъхновение и живот за бъдещите поколения.</p>
+
+                        <div class="mt-4 pt-3 border-top text-center">
+                            <p class="fw-bold mb-2">Хареса ли ти статията? Сподели я!</p>
+                            <button class="btn btn-primary btn-sm me-2"><i class="fab fa-facebook-f me-1"></i> Сподели
+                                във Facebook</button>
+                            <button class="btn btn-info btn-sm text-white"><i class="fab fa-twitter me-1"></i> Сподели в
+                                X (Twitter)</button>
+                        </div>
+
+                </article>
+
+                <div class="mt-5 p-4 widget text-center">
+                    <h3 class="widget-title mb-3">Завършете с интерактивен пъзел 🧩</h3>
+                    <p class="text-muted">Тествайте уменията си за бързина и внимание!</p>
+                    
+                    <div class="jigsaw-full-width-container"> 
+                        <iframe src="https://www.jigsawplanet.com/?rc=play&amp;pid=256ed6c062bf&amp;view=iframe" style="width:100%;height:600px" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Проверете знанията си! 🧠</h4>
+                    <div id="quiz-container">
+                        <p class="fw-bold" id="quiz-question"></p>
+                        <div id="quiz-options" class="d-grid gap-2">
+                            </div>
+                        <p id="quiz-feedback" class="mt-3"></p>
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Още по темата 📖</h4>
+
+                    <div class="list-group list-group-flush">
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/biome.jpg" alt="Биоми" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Защо джунглата е важна за климата?</a>
+                                <small class="d-block text-muted">Екология</small>
+                            </div>
+                        </div>
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/tribes.jpg" alt="Местни племена" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Местните племена в басейна на Амазонка</a>
+                                <small class="d-block text-muted">Култура и история</small>
+                            </div>
+                        </div>
+
+                        <div class="recommended-post-item">
+                            <a href="#">
+                                <img src="images/posts/piranha.jpg" alt="Пираня" class="recommended-post-img">
+                            </a>
+                            <div class="recommended-post-title">
+                                <a href="#">Пиранята: Факти и митове</a>
+                                <small class="d-block text-muted">Биология</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Категории и Тагове 🏷️</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill bg-success">Екология</span>
+                        <span class="badge rounded-pill bg-info text-dark">География</span>
+                        <span class="badge rounded-pill bg-primary">Южна Америка</span>
+                        <span class="badge rounded-pill bg-warning text-dark">Биоразнообразие</span>
+                        <span class="badge rounded-pill bg-danger">Заплахи</span>
+                    </div>
+                </div>
+
+                <div class="p-3 widget">
+                    <h4 class="widget-title mb-3">Използвана литература 📚</h4>
+                    <ul class="list-group list-group-flush small">
+                        <li class="list-group-item bg-white px-0">National Geographic: The Amazon.</li>
+                        <li class="list-group-item bg-white px-0">WWF: Amazon River Basin.</li>
+                        <li class="list-group-item bg-white px-0">Световна енциклопедия.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Geopeace. Всички права запазени!</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const questions = [
+            {
+                text: "Кой е основният принос на Амазонската джунгла за глобалния климат?",
+                options: {
+                    // Текстът на отговорите остава непроменен за този въпрос
+                    a: "Произвежда повечето от световния кислород.", 
+                    b: "Абсорбира огромни количества въглероден диоксид.",
+                    c: "Създава всички валежи в Южна Америка."
+                },
+                correct: "b"
+            },
+            {
+                text: "Какво е характерно за водосборния басейн на река Амазонка?",
+                options: {
+                    // Текстът на отговорите остава непроменен за този въпрос
+                    a: "Преминава през 6 държави",
+                    b: "Преминава през 3 държави",
+                    c: "Преминава през 9 държави"
+                },
+                correct: "c" 
+            },
+            {
+                text: "Кой от изброените видове НЕ се среща в Амазонка?",
+                options: {
+                    // 1. Форматираме отговорите като HTML списък (подточки)
+                    a: "<ul><li>Розов речен делфин</li><li>Пираня</li></ul>", 
+                    b: "Тигър",
+                    c: "Хипопотам"
+                },
+                correct: "c"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        const questionElement = document.getElementById('quiz-question');
+        const optionsElement = document.getElementById('quiz-options');
+        const feedbackElement = document.getElementById('quiz-feedback');
+
+        function loadQuestion(index) {
+            const q = questions[index];
+            questionElement.textContent = `${index + 1}. ${q.text}`;
+            optionsElement.innerHTML = '';
+            feedbackElement.textContent = '';
+
+            for (const key in q.options) {
+                const button = document.createElement('button');
+                button.classList.add('btn', 'btn-outline-primary');
+                // 2. КЛЮЧОВА ПРОМЯНА: Използваме innerHTML, за да може <ul> и <li> да се визуализират
+                button.innerHTML = q.options[key]; 
+                button.dataset.answer = key;
+                button.addEventListener('click', checkAnswer);
+                optionsElement.appendChild(button);
+            }
+        }
+
+        function checkAnswer(event) {
+            const selectedAnswer = event.target.dataset.answer;
+            const correct = questions[currentQuestionIndex].correct;
+
+            // Деактивиране на бутоните
+            Array.from(optionsElement.children).forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.answer === correct) {
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-success'); // Верен отговор
+                } else if (btn.dataset.answer === selectedAnswer) {
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-danger'); // Грешен отговор
+                }
+            });
+
+            if (selectedAnswer === correct) {
+                feedbackElement.textContent = "✅ Верен отговор! Браво!";
+                feedbackElement.style.color = 'green';
+            } else {
+                // При грешен отговор използваме textContent, за да избегнем проблеми с HTML
+                feedbackElement.textContent = `❌ Грешен отговор. Верният е: ${questions[currentQuestionIndex].options[correct]}.`;
+                feedbackElement.style.color = 'red';
+            }
+
+            // Зареждане на следващия въпрос след 2.5 секунди
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    questionElement.textContent = "🎉 Край на викторината! Благодарим за участието!";
+                    optionsElement.innerHTML = '';
+                    feedbackElement.textContent = '';
+                }
+            }, 2500);
+        }
+
+        // Първоначално зареждане
+        loadQuestion(currentQuestionIndex);
+    });
+</script>
+
+</body> 
+
+</html>

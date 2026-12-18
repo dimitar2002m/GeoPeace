@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александър Керенски и провалът на Временното правителство - Geopeace</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink:#1a1209; --paper:#faf8f3; --cream:#f2ede0; --gold:#b8860b; --gold-light:#d4a42a; --red:#8b1a1a; --muted:#7a6f5e; --border:#e0d8c8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Source Serif 4', Georgia, serif; background-color: var(--paper); color: var(--ink); line-height: 1.8; }
+        .article-hero { position: relative; width: 100%; height: 520px; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) sepia(0.2); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 50px 60px; max-width: 900px; }
+        .hero-category { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+        .hero-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; }
+        .hero-meta img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; filter: none; }
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+        .page-layout { max-width: 1200px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 340px; gap: 50px; align-items: start; }
+        .article-body { background: #fff; border-radius: 4px; padding: 50px 55px; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(0,0,0,0.04); }
+        .article-body p { font-size: 17px; line-height: 1.9; margin-bottom: 22px; color: #2a2218; }
+        .article-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--cream); position: relative; }
+        .article-body h3::before { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--red); }
+        .article-body ul, .article-body ol { margin: 0 0 22px 20px; }
+        .article-body li { font-size: 17px; line-height: 1.8; margin-bottom: 8px; }
+        .term-box { margin: 22px 0; padding: 18px 24px; background: linear-gradient(135deg, var(--cream), #fff); border: 1px solid var(--gold); border-radius: 6px; }
+        .term-box .term-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .term-box .term-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
+        .term-box p { font-size: 15px; margin-bottom: 0; }
+        .prev-part-box { margin: 0 0 35px; padding: 20px 26px; background: var(--cream); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0; font-size: 15px; }
+        .prev-part-box a { color: var(--red); font-weight: 700; text-decoration: none; }
+        .next-part-box { margin: 35px 0 0; padding: 20px 26px; background: var(--cream); border: 1px solid var(--border); border-right: 4px solid var(--gold); border-radius: 6px 0 0 6px; font-size: 15px; text-align: right; }
+        .next-part-box a { color: var(--red); font-weight: 700; text-decoration: none; }
+        .sidebar { position: sticky; top: 90px; }
+        .sidebar-block { background: #fff; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+        .sidebar-block-title { background: var(--ink); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 14px 20px; }
+        .sidebar-block-body { padding: 20px; }
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+        .toc-list a { display: flex; align-items: center; gap: 10px; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+        .toc-list a:hover { color: var(--red); }
+        .toc-list a .toc-num { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--red); opacity: 0.5; font-weight: 700; min-width: 22px; }
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+        .quiz-btn { display: block; width: 100%; margin-bottom: 10px; padding: 11px 16px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; border-radius: 4px; cursor: pointer; text-align: left; }
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+        .quiz-feedback { font-size: 14px; font-weight: 600; padding: 10px 14px; border-radius: 4px; margin-top: 8px; display: none; }
+        .rec-post { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--cream); }
+        .rec-post-cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .rec-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+        .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--red); z-index: 9999; width: 0%; }
+        .ornament { text-align: center; color: var(--red); font-size: 20px; margin: 35px 0; letter-spacing: 8px; opacity: 0.5; }
+        footer { background: var(--ink); border-top: 3px solid var(--red); padding: 35px 30px; margin-top: 60px; text-align: center; }
+        footer .foot-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 12px; }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        @media (max-width: 900px) { .page-layout { grid-template-columns: 1fr; } .sidebar { position: static; } .article-body { padding: 30px 25px; } .hero-overlay { padding: 30px 25px; } .article-hero { height: 350px; } }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-kerensky-provisional-government">
+<div class="reading-progress" id="readingProgress"></div>
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+<div class="article-hero">
+    <img src="./images/posts/Kerensky.jpg" alt="Александър Керенски">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title">Александър Керенски и провалът на Временното правителство</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span><span class="dot">&bull;</span><span>23 Юли 2026</span><span class="dot">&bull;</span><span>9 мин. четене</span>
+        </div>
+    </div>
+</div>
+<div class="page-layout">
+    <main><article class="article-body">
+
+        <div class="prev-part-box">&#8592; Тази статия продължава разказа от <a href="./blog-post-February-Revolution.html">Февруарската революция и абдикацията на Николай II</a>, при която монархията пада и властта преминава във Временното правителство.</div>
+
+        <p>Между падането на монархията през февруари и болшевишкия преврат през октомври 1917 г. лежат осем бурни месеца, в чийто център стои една фигура - <strong>Александър Керенски</strong>. Като министър-председател на Временното правителство той се опитва да задържи Русия на демократичен път по време на война, но поредица от политически и военни провали разчистват пътя пред Ленин и болшевиките.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Kerensky-ministry.jpg"><figcaption></figcaption><b>Александър Керенски</b></figure>
+
+        <h3 id="dvuvlastie">От адвокат до министър-председател</h3>
+        <p><strong>Александър Керенски</strong> е адвокат и депутат от умерено социалистическата партия на есерите, който след Февруарската революция бързо се издига в новата власт. Той е единственият политик, който още от началото заема пост едновременно във Временното правителство и в <strong>Петроградския съвет</strong> - обстоятелство, което временно го прави естествен мост между двете центрове на власт. През лятото на 1917 г. Керенски става министър-председател, а по-късно поема и поста върховен главнокомандващ на армията.</p>
+
+        <div class="term-box">
+            <span class="term-label">За контекста</span>
+            <span class="term-name">Двувластие</span>
+            <p>След Февруарската революция в Русия се установява т.нар. "двувластие" - Временното правителство управлява официално, но реалната сила върху работниците и войниците е в ръцете на Петроградския съвет. Тази разделена власт прави всяко решение крехко и лесно оспоримо.</p>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="politika">Политиката на Временното правителство</h3>
+        <p>Керенски и правителството му наследяват страна, изтощена от войната и разкъсвана от вътрешни противоречия. Вместо да изпълни исканията на населението за <strong>"мир, земя и хляб"</strong>, правителството решава да остане верен на съюзническите си задължения и да продължи участието на Русия в Първата световна война. Решението за отлагане на аграрната реформа до свикването на Учредително събрание допълнително разочарова селяните, а липсата на бърз изход от войната засилва недоволството сред войниците и работниците.</p>
+
+        
+
+        <h3 id="yunsko-nastaplenie">Юнското настъпление и разпадът на армията</h3>
+        <p>През юни 1917 г. Керенски, като военен министър, нарежда мащабно настъпление на Източния фронт - опит да вдъхне нов боен дух и да докаже способността на Русия да продължи войната. Т.нар. <strong>Юнско настъпление</strong> (известно още като „настъплението на Керенски“) завършва с тежко поражение и огромни жертви. Провалът разбива остатъците от дисциплина в армията - масово дезертьорство и неподчинение на офицерите допълнително подкопават авторитета на правителството и лично на Керенски като главнокомандващ.</p>
+
+        <h3 id="anarhia-armia">Анархия, дезертьорство и насилие във войската</h3>
+        <p>Още от първите дни след Февруарската революция армията е обхваната от дълбока криза. <strong>Заповед № 1</strong> на Петроградския съвет (март 1917 г.) дава на войнишките комитети право да контролират оръжието и да оспорват заповедите на офицерите. Това „демократизиране“ на фронта бързо преминава в разпад на командването: митинги вместо тренировки, братания с противника, отказ да се изпълняват бойни заповеди.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Колчак - Оръжия.JPG"><figcaption><b>Вицеадмирал Александър Колчак нарежда на офицерите да предадат оръжията си.</b></figcaption></figure>
+        <p>Свидетелствата от лятото на 1917 г. описват тежка картина. Генерал Антон Деникин, тогава началник-щаб на върховния главнокомандващ, докладва за части, в които царуват пиянство, грабежи, нападения и дори <strong>убийства</strong>; някои полкове според него „губят човешки облик“. След провала на Юнското настъпление стотици хиляди войници напускат окопите — хвърлят пушките и се оттеглят назад „като диво стадо“. В тила и по пътищата на отстъплението се разпространяват грабежи, насилие над цивилното население и саморазправи с офицери, които се опитват да възстановят реда.</p>
+        <p>Временното правителство формално ограничава смъртното наказание в революционната армия, но на практика контролът върху войската е изгубен. Дезертьорството достига епидемични размери; цели дивизии отказват да настъпват, а комитетите на частите гласуват недоверие към правителството и обявяват атаката срещу противника за „предателство към революцията“. Тази анархия прави невъзможно воденето на война и същевременно лишава Керенски от надеждна сила, с която да защити властта си в столицата.</p>
+
+        <div class="term-box">
+            <span class="term-label">Важно</span>
+            <span class="term-name">Заповед № 1 и войнишките комитети</span>
+            <p>Заповедта на Петроградския съвет подчинява военните части на политическия контрол на комитетите. Офицерите губят едноличната дисциплинарна власт, а войниците получават право да участват в политически решения. В условията на продължаваща война това бързо води до парализа на командването.</p>
+        </div>
+
+        <h3 id="kolchak">Керенски и адмирал Колчак: конфликтът около флота и дисциплината</h3>
+        <p>Докато на сухопътния фронт цари разпад, в Черноморския флот се разиграва друг остър конфликт — между революционните комитети и адмирал <strong>Александър Колчак</strong>, тогава командващ флота. Колчак е убеден, че без строга дисциплина Русия не може да води война. Той се противопоставя на пълното подчиняване на командването на матроските съвети и на политиката, която според него унищожава боеспособността на флота.</p>
+        <figure style="text-align: center;"><img src="./images/posts/Керенски - Колчак.JPG"><figcaption><b>Разговор между Керенски и Александър Колчак. Колчак държи на възстановяване на старият ред в армията. Керенски отхвърля исканията и изпраща Колчак в Съединените американски щати.</b></figcaption></figure>
+        <p>През пролетта и лятото на 1917 г. напрежението между Колчак и революционните организации нараства. Матросите, вдъхновени от лозунгите за „демократизация“, оспорват заповедите му; Временното правителство — включително в периода, когато Керенски вече е ключова фигура във властта — не успява да наложи ясен ред нито в полза на старите командири, нито чрез работеща нова дисциплина. Колчак подава оставка и напуска Русия; по-късно, по време на Гражданската война, той ще застане начело на бялото движение в Сибир като „върховен управител“ и ще гледа на Керенски и на Временното правителство като на хора, които с половинчати решения са разрушили армията и са отворили пътя на болшевиките.</p>
+        <p>За разлика от открития сблъсък с генерал Корнилов през август 1917 г., конфликтът с Колчак е преди всичко за <strong>принципа на военната власт</strong>: дали офицерският корпус може още да командва, или революционните комитети вече държат реалната сила. Керенски се оказва между двата полюса — недостатъчно „твърд“ за генералите и адмиралите, и недостатъчно „революционен“ за съветите и болшевиките.</p>
+
+        <div class="term-box">
+            <span class="term-label">Ключова фигура</span>
+            <span class="term-name">Александър Колчак</span>
+            <p>Адмирал, командващ Черноморския флот през 1917 г. Противопоставя се на разпада на дисциплината след революцията; напуска поста и Русия. По-късно (1918–1920) ръководи антиболшевишките сили в Сибир. За него провалът на Керенски е символ на слабата власт, която е позволила анархията във въоръжените сили.</p>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="kornilov">Делото Корнилов</h3>
+        <p>Влошаващата се обстановка довежда до открит конфликт между Керенски и военното командване. През август 1917 г. новоназначеният върховен главнокомандващ генерал <strong>Лавър Корнилов</strong> се опитва да отправи войски към Петроград, за да въведе твърд ред и да ограничи влиянието на съветите - действие, което Керенски възприема като опит за военен преврат срещу собственото му правителство.</p>
+        <p>За да спре Корнилов, Керенски е принуден да въоръжи петроградските работници и болшевишката Червена гвардия - сила, която само месеци по-късно ще бъде използвана срещу самото Временно правителство. Метежът на Корнилов се разпада без бой, но кризата окончателно скъсва връзката между Керенски и командването на армията и оставя правителството без надеждна военна опора.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Kerensky - Kornilov.jpg"><b>Противопоставянето между Александър Керенски и ген. Корнилов</b></figure>
+
+        <div class="term-box">
+            <span class="term-label">Ключова фигура</span>
+            <span class="term-name">Лавър Корнилов</span>
+            <p>Руски генерал и върховен главнокомандващ, чийто неуспешен опит да установи военен контрол над Петроград през август 1917 г. допълнително дестабилизира Временното правителство и невъздържано засилва позициите на болшевиките.</p>
+        </div>
+
+        <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+        <h3 id="zakluchenie">Защо се проваля Временното правителство</h3>
+        <p>До есента на 1917 г. Керенски управлява правителство, изгубило доверието почти на всички страни в конфликта - армията, след делото Корнилов, вижда в него слаб и ненадежден ръководител; болшевиките и работниците го смятат за буржоазен политик, продължил непопулярна война; а либералните и консервативните среди го обвиняват, че е отворил вратата за въоръжаването на болшевиките. Изолиран и без реална военна сила, способна да го защити, Керенски не може да окаже сериозна съпротива, когато болшевишките отряди превземат Петроград в нощта на 25 срещу 26 октомври 1917 г.</p>
+        <p>Провалът на Временното правителство не е резултат от една-единствена грешка, а от натрупването на нерешени проблеми - продължаващата война, отложената аграрна реформа, <strong>анархията и насилието във войската</strong>, както и конфликтите с военното командване (от Колчак във флота до Корнилов на сушата) - които заедно създават условията за болшевишкия преврат.</p>
+
+        <figure style="text-align: center;"><img src="./images/posts/Kerensky - protests.jpg"><figcaption style="text-align:  center;"><b>Протести срещу Керенски, начало на Октомврийската революция - кризата за хляб.</b></figcaption></figure>
+
+        <div class="next-part-box">Тази история продължава в <a href="./blog-post-October-Revolution.html">Октомврийската революция и Ленин</a> &#8594;</div>
+
+    </article></main>
+    <aside class="sidebar">
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Съдържание</div><div class="sidebar-block-body"><ul class="toc-list">
+            <li><a href="#dvuvlastie"><span class="toc-num">1</span>Керенски и двувластието</a></li>
+            <li><a href="#politika"><span class="toc-num">2</span>Политиката на правителството</a></li>
+            <li><a href="#yunsko-nastaplenie"><span class="toc-num">3</span>Юнското настъпление</a></li>
+            <li><a href="#anarhia-armia"><span class="toc-num">4</span>Анархия във войската</a></li>
+            <li><a href="#kolchak"><span class="toc-num">5</span>Керенски и Колчак</a></li>
+            <li><a href="#kornilov"><span class="toc-num">6</span>Делото Корнилов</a></li>
+            <li><a href="#zakluchenie"><span class="toc-num">7</span>Защо се проваля</a></li>
+        </ul></div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Мини викторина</div><div class="sidebar-block-body">
+            <p class="quiz-question">Кой генерал вдига неуспешен метеж срещу правителството на Керенски през август 1917 г.?</p>
+            <div id="quiz-options">
+                <button class="quiz-btn" onclick="checkQuiz(this, false)">А) Лев Троцки</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) Лавър Корнилов</button>
+                <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Александър Колчак</button>
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Препоръчани</div><div class="sidebar-block-body" id="recommended-posts"><div class="rec-empty">Зареждане...</div></div></div>
+        <div class="sidebar-block"><div class="sidebar-block-title">&#10022; Категории</div><div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div></div>
+        <div class="sidebar-block" id="geopeace-glossary"></div>
+    </aside>
+</div>
+<footer><div class="foot-logo">GEOPEACE</div><p>&copy; 2026 Geopeace &middot; Димитър Манолов</p></footer>
+<script>
+window.addEventListener('scroll', () => { const a=document.querySelector('.article-body'); if(!a)return; const r=a.getBoundingClientRect(); const t=a.offsetHeight-window.innerHeight; const s=Math.max(0,-r.top); document.getElementById('readingProgress').style.width=Math.min(100,(s/t)*100)+'%'; });
+function checkQuiz(btn, correct) {
+    document.querySelectorAll('.quiz-btn').forEach(b=>b.disabled=true);
+    const fb=document.getElementById('quiz-feedback'); fb.style.display='block';
+    if(correct){btn.classList.add('correct');fb.style.background='#e8f5e9';fb.style.color='#2e7d32';fb.textContent='Вярно! Генерал Лавър Корнилов вдига неуспешен метеж срещу Керенски през август 1917 г.';}
+    else{btn.classList.add('wrong');document.querySelectorAll('.quiz-btn').forEach(b=>{if(b.onclick.toString().includes('true'))b.classList.add('correct');});fb.style.background='#fdecea';fb.style.color='#c62828';fb.textContent='Не е вярно. Правилният отговор е Б) Лавър Корнилов.';}
+}
+function loadRecommended(){
+    const c=document.getElementById('recommended-posts'); const blogs=JSON.parse(localStorage.getItem('blogs'))||[];
+    const a=blogs.filter(b=>b.status==='approved'&&b.slug!=='blog-post-kerensky-provisional-government').sort(()=>Math.random()-0.5).slice(0,5);
+    if(a.length===0){c.innerHTML='<div class="rec-empty">Зареждане...</div>';return;}
+    c.innerHTML=a.map(p=>{const t=p.title||p.bg?.title||'Без заглавие';const i=p.image||'images/posts/default.jpg';const l=p.slug?'post.html?slug='+p.slug:'#';return '<a class="rec-post" href="'+ (p.link&&p.link!=='#'?p.link:l) +'"><img src="'+i+'" alt="'+t+'" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')"><div><div class="rec-post-cat">'+(p.category||'')+'</div><div class="rec-post-title">'+t+'</div><div class="rec-post-date">'+(p.date||'')+'</div></div></a>';}).join('');
+    const cats=[...new Set(blogs.filter(b=>b.status==='approved').map(b=>b.category).filter(Boolean))];
+    document.getElementById('categories-block').innerHTML=cats.map(c=>'<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;">#'+c+'</a>').join('');
+}
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+<script src="glossary-data.js"></script>
+<script src="js/glossary.js"></script>
+</body>
+</html>

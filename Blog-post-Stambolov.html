@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стамболов в историческото огледало: Диктатор или модернизатор? - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: var(--ink);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--gold-light);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover { color: var(--gold-light); }
+
+        .lang-pill {
+            background: var(--gold);
+            color: var(--ink);
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        /* ── HERO BANNER ── */
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            filter: brightness(0.5) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        /* ── LAYOUT ── */
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* ── ARTICLE ── */
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figure.portrait img {
+            width: auto;
+            max-height: 500px;
+            max-width: 100%;
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 22px;
+            margin-bottom: 22px;
+        }
+
+        .article-body ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--gold);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--muted);
+        }
+
+        /* ── EMBED WRAPPERS ── */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 35px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .video-wrap iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        .puzzle-wrap {
+            margin: 35px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .puzzle-wrap iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            display: block;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        /* ── QUIZ ── */
+        .quiz-question {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--ink);
+        }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--gold); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ── RECOMMENDED ── */
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--ink);
+        }
+
+        .rec-post-date {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        /* ── PROGRESS BAR ── */
+        .reading-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        /* ── DIVIDER ── */
+        .ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--gold);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-stambolov">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- HEADER -->
+<div id="geopeace-navbar"></div>
+<script src="js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Stefan-Stambolov.jpg" alt="Стефан Стамболов">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Стамболов в историческото огледало: Диктатор или модернизатор?</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">•</span>
+            <span>25 Януари 2026</span>
+            <span class="dot">•</span>
+            <span>6 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <!-- ARTICLE -->
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Стефан Стамболов е една от най-значимите фигури в историята на новата българска държава. Неговото управление от 1887 до 1893 година е период на значителни политически и икономически промени, които оставят трайни следи в развитието на страната.</p>
+
+            <h3 data-i18n="t3">Възход към властта</h3>
+            <p data-i18n="t4">След абдикацията на княз Александър Батенберг през 1886 година, България изпада в политическа криза. Стефан Стамболов като виден политически лидер и националист, играе ключова роля в стабилизацията на държавата. През 1887 година той става министър-председател, подкрепян от регентството и новоизбрания княз Фердинанд І.</p>
+
+            <figure class="portrait">
+                <img src="./images/posts/Ferdinand-Stambolov.jpg" alt="Фердинанд и Стамболов">
+                <figcaption data-i18n="t5">Княз Фердинанд I и Стефан Стамболов</figcaption>
+            </figure>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t6">Политически и икономически реформи</h3>
+            <p data-i18n="t7">По времето на управлението си, Стамболов предприема редица реформи за модернизация на страната.</p>
+            <ul>
+                <li><strong>Централизация на властта:</strong> Засилване на контрола над регионалните администрации и ограничаване влиянието на местните магнати.</li>
+                <li><strong>Потискане на опозицията:</strong> Известен със своята твърда ръка срещу русофилските среди, които са противници на независимата българска политика.</li>
+                <li><strong>Инфраструктура:</strong> Изтеглен е първият европейски външен заем, с който са построени множество железопътни линии — Ориент експрес, Ямбол–Бургас, София–Перник, София–Радомир и др. Открити са пристанищата Варна и Бургас.</li>
+                <li><strong>Икономика:</strong> Насърчаване на индустрията чрез нови технологии и привличане на чуждестранни инвестиции.</li>
+                <li><strong>Построени сгради в София:</strong> Сградата на Народното събрание, Българска академия на науките (БАН), Военното училище, Министерство на войната.</li>
+            </ul>
+
+            <div class="ornament">✦ ✦ ✦</div>
+
+            <h3 data-i18n="t8">Външна политика и край на управлението</h3>
+            <p data-i18n="t9">Външната му политика цели международна легитимност, балансирайки между Австро-Унгария и Германия, като същевременно намалява руското влияние. Въпреки успехите, той бива предаден от княз Фердинанд I, който преговаря с Руската Империя зад гърба на Стамболов — поради това подава оставка през 1894 година. През 1895 година е убит в София от политически противници.</p>
+
+            <p data-i18n="t10">Стамболов остава в историята като велик реформатор, чиято визия създава основите за модерна и независима България.</p>
+
+            <a  href="https://www.youtube.com/watch?v=vbiOTeMqtLs&t=32s">Видео материал към монологът на актьорът Христо Мутавчиев в ролята на Стефан Стамболов</a>
+
+            <h3 data-i18n="t11">Пъзел</h3>
+            <div class="video-wrap">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/vbiOTeMqtLs?si=JXccFplPB6nZjSLy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+            <h3 data-i18n="t12">Интерактивен пъзел</h3>
+            <div class="puzzle-wrap">
+                <iframe src="https://www.jigsawplanet.com/?rc=play&pid=170db8814552&view=iframe" allowfullscreen></iframe>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- QUIZ -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">През коя година Стефан Стамболов става министър-председател?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) 1886 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) 1887 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) 1894 г.</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <!-- RECOMMENDED -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">✦ Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace · Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// ── ЧЕТЕНЕ ПРОГРЕС ──
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+// ── ВИКТОРИНА ──
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '✅ Вярно! Стамболов поема поста през 1887 г.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '❌ Не е вярно. Правилният отговор е Б) 1887 г.';
+    }
+}
+
+// ── ПРЕПОРЪЧАНИ ПУБЛИКАЦИИ ──
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-stambolov';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: 'Васил Левски: Живот, Идеи и Наследство', category: 'История', image: 'images/posts/Банер - Васил Левски.jpg', link: './blog-post-Vasil-Levski.html', date: '21.02.2026г.' },
+            { title: 'От ледници до руди: Географският облик на Швеция', category: 'География', image: 'images/posts/Stockholm.jpg', link: './blog-post-Sweden.html', date: '21.02.2026г.' },
+            { title: 'Причини за избухването на Първата Световна война', category: 'История', image: 'images/posts/Psw.jpg', link: './Blog post- first-war.html', date: '20.12.2024г.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Без заглавие';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? `post.html?slug=${p.slug}` : '#';
+        return recPostHTML(title, p.category || 'Публикация', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return `
+    <a class="rec-post" href="${link}">
+        <img src="${image}" alt="${title}" onerror="this.style.background='#e8e0d0';this.removeAttribute('src')">
+        <div class="rec-post-info">
+            <div class="rec-post-cat">${category}</div>
+            <div class="rec-post-title">${title}</div>
+            <div class="rec-post-date">${date}</div>
+        </div>
+    </a>`;
+}
+
+// ── КАТЕГОРИИ ──
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">Няма категории.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c => `
+        <a href="index.html" style="
+            background: var(--cream); border: 1px solid var(--border);
+            padding: 5px 13px; border-radius: 20px; font-size: 12px;
+            font-weight: 600; color: var(--ink); text-decoration: none;
+            letter-spacing: 0.5px; transition: all 0.2s;
+        " onmouseover="this.style.background='var(--gold)';this.style.color='var(--ink)'"
+           onmouseout="this.style.background='var(--cream)';this.style.color='var(--ink)'"
+        >#${c}</a>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', loadRecommended);
+</script>
+
+</body>
+</html>

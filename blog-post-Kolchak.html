@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александър Колчак: Върховният управител на Русия - Geopeace</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1a1209;
+            --paper: #faf8f3;
+            --cream: #f2ede0;
+            --gold: #b8860b;
+            --gold-light: #d4a42a;
+            --red: #8b1a1a;
+            --muted: #7a6f5e;
+            --border: #e0d8c8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.8;
+        }
+
+        .article-hero {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .article-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) sepia(0.2);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,9,0.92) 0%, rgba(26,18,9,0.3) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px 60px;
+            max-width: 900px;
+        }
+
+        .hero-category {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 18px;
+            font-family: 'Source Serif 4', serif;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        .hero-meta img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            filter: none;
+        }
+
+        .hero-meta .author-name { color: var(--gold-light); font-weight: 600; }
+        .hero-meta .dot { opacity: 0.4; }
+
+        .page-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .article-body {
+            background: #fff;
+            border-radius: 4px;
+            padding: 50px 55px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+        }
+
+        .article-body p {
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: #2a2218;
+        }
+
+        .article-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 40px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cream);
+            position: relative;
+        }
+
+        .article-body h3::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .article-body figure {
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .article-body figure img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .article-body figcaption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .article-body ul {
+            padding-left: 0;
+            margin-bottom: 22px;
+            list-style: none;
+        }
+
+        .article-body ul li {
+            margin-bottom: 28px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2a2218;
+        }
+
+        .article-body ul li h3 {
+            font-size: 19px;
+            margin: 0 0 8px 0;
+        }
+
+        .article-body blockquote {
+            border-left: 4px solid var(--red);
+            background: var(--cream);
+            padding: 20px 25px;
+            margin: 30px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sidebar { position: sticky; top: 90px; }
+
+        .sidebar-block {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .sidebar-block-title {
+            background: var(--ink);
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+        }
+
+        .sidebar-block-body { padding: 20px; }
+
+        .toc-list { list-style: none; padding: 0; margin: 0; }
+        .toc-list li { border-bottom: 1px solid var(--border); }
+        .toc-list li:last-child { border-bottom: none; }
+
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .toc-list a:hover { color: var(--red); transform: translateX(4px); }
+
+        .toc-list a .toc-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--red);
+            opacity: 0.5;
+            font-weight: 700;
+            min-width: 22px;
+        }
+
+        .quiz-question { font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--ink); }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            border: 1.5px solid var(--border);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'Source Serif 4', serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--red); background: var(--cream); transform: translateX(4px); }
+        .quiz-btn.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .quiz-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+
+        .quiz-feedback {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .rec-post {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .rec-post:last-child { border-bottom: none; }
+        .rec-post:hover { transform: translateX(4px); }
+
+        .rec-post img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background: var(--cream);
+        }
+
+        .rec-post-info { flex: 1; }
+
+        .rec-post-cat {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 4px;
+        }
+
+        .rec-post-title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+        .rec-post-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+        .rec-empty {
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 0;
+            font-style: italic;
+        }
+
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--red);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .ornament {
+            text-align: center;
+            color: var(--red);
+            font-size: 20px;
+            margin: 35px 0;
+            letter-spacing: 8px;
+            opacity: 0.5;
+        }
+
+        .lang-selector {
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 13px;
+            cursor: pointer;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        footer {
+            background: var(--ink);
+            border-top: 3px solid var(--red);
+            padding: 35px 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer .foot-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer .foot-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+        footer .foot-links a { color: rgba(255,255,255,0.5); font-size: 18px; transition: color 0.2s; text-decoration: none; }
+        footer .foot-links a:hover { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .page-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .article-body { padding: 30px 25px; }
+            .hero-overlay { padding: 30px 25px; }
+            .article-hero { height: 350px; }
+        }
+    </style>
+</head>
+<body data-i18n-slug="blog-post-kolchak">
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<div id="geopeace-navbar"></div>
+<script src="./js/navbar.js"></script>
+
+<!-- HERO -->
+<div class="article-hero">
+    <img src="./images/posts/Колчак.jpg" alt="Александър Колчак">
+    <div class="hero-overlay">
+        <span class="hero-category">История</span>
+        <h1 class="hero-title" data-i18n="t1">Александър Колчак: Eдинственият Върховният управител на Русия</h1>
+        <div class="hero-meta">
+            <img src="./images/other/avatar2.png" alt="Автор">
+            <span class="author-name">Димитър Манолов</span>
+            <span class="dot">&bull;</span>
+            <span>12 Юли 2026</span>
+            <span class="dot">&bull;</span>
+            <span>6 мин. четене</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+    <main>
+        <article class="article-body">
+
+            <p data-i18n="t2">Александър Василевич Колчак е една от значимите фигури в руската история по време на Гражданската война. Неговата личност и дейност остават в паметта на поколенията като символ на антиболшевишката съпротива.</p>
+
+            <h3 id="biografia" data-i18n="t3">Биография</h3>
+
+            <p data-i18n="t4">Александър Колчак е роден на <strong>16 ноември 1874 г.</strong> в Санкт Петербург в семейство на офицер от Императорския флот. От малък показва интерес към мореплаването и науката, което го води до приемане в Морската академия. След завършването си, Колчак се присъединява към флотата и взема участие в няколко значими експедиции в Арктика. Тези опити му спечелват репутация на изключителен мореплавател и учен.</p>
+
+            <figure>
+                <img src="./images/posts/Колчак-ИЗСЛЕДОВАТЕЛ.jfif" alt="Портрет на Александър Колчак">
+                <figcaption data-i18n="t5">Александър Василевич Колчак по време на експедиция. Източник: Накратко</figcaption>
+            </figure>
+
+            <h3 id="voenna-kariera" data-i18n="t6">Военна кариера и идеи</h3>
+
+            <p data-i18n="t7">По време на <strong>Руско-японската война</strong>, Колчак участва активно и се утвърждава като способен офицер. Той е известен със своите тактически умения и желание за модернизация на военноморските сили. След войната, Колчак продължава да работи за усъвършенстване на флота, като се стреми да въведе нови технологии и стратегии.</p>
+
+            <p data-i18n="t8">Той става една от водещите фигури в руското военноморско командване и неговите иновации оставят трайна следа в историята на флота. Колчак се отличава не само с военната си компетентност, но и с интелекта и визията си за бъдещето на морските сили. Неговите усилия за модернизация са подкрепени от колеги и висши офицери, което му позволява да осъществи редица реформи. В личен план, той е уважаван от своите подчинени и е известен с добротата и справедливостта си. Заслугите му в развитието на флота го превръщат в една от най-значимите фигури на своето време, като става <strong>адмирал на Черноморския флот</strong>.</p>
+
+            <figure>
+                <img src="./images/posts/Колчак - Портрет.jpg" alt="Портрет на Александър Колчак">
+                <figcaption data-i18n="t5">Адмирал Александър Василевич Колчак</figcaption>
+            </figure>
+
+            <figure>
+                <img src="./images/posts/Колчак-ИЗСЛЕДОВАТЕЛ.jfif" alt="Портрет на Александър Колчак">
+                <figcaption data-i18n="t5">Александър Василевич Колчак като Вицеадмирал на Черноморския флот. Източник: Адмиралъ фильм</figcaption>
+            </figure>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="varhoven-upravitel" data-i18n="t9">Върховен управител на Русия</h3>
+
+            <p data-i18n="t10">С избухването на <strong>Гражданската война</strong>, Колчак застава начело на антиболшевишкото движение в Сибир. През <strong>ноември 1918 г.</strong> той е провъзгласен за Върховен управител на Русия, позиция, която му дава контрол над значителни територии и военни сили. Колчак вижда себе си като защитник на традиционните руски ценности и силен противник на болшевиките.</p>
+
+            <figure>
+                <img src="./images/posts/Kolchak-siberia-map.jpg" alt="Териториите под контрола на Колчак в Сибир">
+                <figcaption data-i18n="t11">Териториите в Сибир под управлението на Колчак, 1918&ndash;1919 г.</figcaption>
+            </figure>
+
+            <h3 id="idei" data-i18n="t12">Идеите му за бъдещето на Русия</h3>
+
+            <p data-i18n="t13">Колчак вярва в необходимостта от възстановяване на законността и реда в Русия. Той се стреми да създаде правителство, което да обедини страната и да я насочи към модернизация. Неговите планове включват икономически реформи и защита на частната собственост, но също така и запазване на монархическите традиции.</p>
+
+            <h3 id="bitkata" data-i18n="t14">Битката с болшевиките</h3>
+
+            <p data-i18n="t15">Колчак води ожесточени битки с болшевишките сили, но въпреки първоначалните успехи, неговата армия постепенно започва да губи територии. Болшевишката пропаганда и вътрешните проблеми в неговите редици отслабват съпротивата, което води до поражение.</p>
+
+            <h3 id="zaloven" data-i18n="t16">Заловен и осъден</h3>
+
+            <p data-i18n="t17">През <strong>януари 1920 г.</strong> Колчак е заловен от болшевиките в Иркутск. След кратък процес, той е осъден на смърт и екзекутиран на <strong>7 февруари 1920 г.</strong> Неговото наследство остава спорно, с привърженици и противници, които спорят за неговата роля в историята.</p>
+
+            <div class="ornament">&#10022; &#10022; &#10022;</div>
+
+            <h3 id="zakluchenie" data-i18n="t18">Заключение</h3>
+
+            <p data-i18n="t19">Александър Колчак е сложна и противоречива фигура, чиито идеи и действия остават важен урок за историята на Русия. Той символизира борбата за традициите и независимостта в един от най-бурните периоди на страната. Макар и неговата кауза да не успява, Колчак остава вдъхновение за бъдещите поколения руснаци, които се стремят към съхраняване на културното наследство и защита на националната идентичност. Неговият живот и действия продължават да предизвикват дискусии сред историци и изследователи, които разглеждат неговото влияние върху социалните и политическите процеси на времето.</p>
+
+            <p data-i18n="t20">Колчак остава фигура, която вдъхновява размисли за моралната същност на лидерството и цената на политическите идеали. Неговата история е пример за сложността на човешката природа и нееднозначността на историческите събития, които оформят съдбите на цели нации.</p>
+
+        </article>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Съдържание</div>
+            <div class="sidebar-block-body">
+                <ul class="toc-list">
+                    <li><a href="#biografia"><span class="toc-num">1</span>Биография</a></li>
+                    <li><a href="#voenna-kariera"><span class="toc-num">2</span>Военна кариера</a></li>
+                    <li><a href="#varhoven-upravitel"><span class="toc-num">3</span>Върховен управител</a></li>
+                    <li><a href="#idei"><span class="toc-num">4</span>Идеите му</a></li>
+                    <li><a href="#bitkata"><span class="toc-num">5</span>Битката с болшевиките</a></li>
+                    <li><a href="#zaloven"><span class="toc-num">6</span>Заловен и осъден</a></li>
+                    <li><a href="#zakluchenie"><span class="toc-num">7</span>Заключение</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Мини викторина</div>
+            <div class="sidebar-block-body">
+                <p class="quiz-question">Кога Колчак е провъзгласен за Върховен управител на Русия?</p>
+                <div id="quiz-options">
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">А) Ноември 1917 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true)">Б) Ноември 1918 г.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false)">В) Ноември 1919 г.</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Препоръчани</div>
+            <div class="sidebar-block-body" id="recommended-posts">
+                <div class="rec-empty">Зареждане...</div>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <div class="sidebar-block-title">&#10022; Категории</div>
+            <div class="sidebar-block-body" id="categories-block" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <div class="foot-logo">GEOPEACE</div>
+    <p>&copy; 2026 Geopeace &middot; Димитър Манолов</p>
+    <div class="foot-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+    const article = document.querySelector('.article-body');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const total = article.offsetHeight - window.innerHeight;
+    const scrolled = Math.max(0, -rect.top);
+    const pct = Math.min(100, (scrolled / total) * 100);
+    document.getElementById('readingProgress').style.width = pct + '%';
+});
+
+function checkQuiz(btn, correct) {
+    const allBtns = document.querySelectorAll('.quiz-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display = 'block';
+    if (correct) {
+        btn.classList.add('correct');
+        fb.style.background = '#e8f5e9';
+        fb.style.color = '#2e7d32';
+        fb.textContent = '\u2705 \u0412\u044f\u0440\u043d\u043e! \u041a\u043e\u043b\u0447\u0430\u043a \u0435 \u043f\u0440\u043e\u0432\u044a\u0437\u0433\u043b\u0430\u0441\u0435\u043d \u0437\u0430 \u0412\u044a\u0440\u0445\u043e\u0432\u0435\u043d \u0443\u043f\u0440\u0430\u0432\u0438\u0442\u0435\u043b \u043f\u0440\u0435\u0437 \u043d\u043e\u0435\u043c\u0432\u0440\u0438 1918 \u0433.';
+    } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(b => { if (b.onclick.toString().includes('true')) b.classList.add('correct'); });
+        fb.style.background = '#fdecea';
+        fb.style.color = '#c62828';
+        fb.textContent = '\u274c \u041d\u0435 \u0435 \u0432\u044f\u0440\u043d\u043e. \u041f\u0440\u0430\u0432\u0438\u043b\u043d\u0438\u044f\u0442 \u043e\u0442\u0433\u043e\u0432\u043e\u0440 \u0435 \u0411) \u041d\u043e\u0435\u043c\u0432\u0440\u0438 1918 \u0433.';
+    }
+}
+
+function loadRecommended() {
+    const container = document.getElementById('recommended-posts');
+    const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
+    const currentSlug = 'blog-post-kolchak';
+
+    const approved = blogs
+        .filter(b => b.status === 'approved' && b.slug !== currentSlug)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 5);
+
+    if (approved.length === 0) {
+        const fallback = [
+            { title: '\u0424\u0440\u0435\u043d\u0441\u043a\u0430\u0442\u0430 \u0440\u0435\u0432\u043e\u043b\u044e\u0446\u0438\u044f: \u043a\u043e\u0433\u0430\u0442\u043e \u0441\u0432\u0435\u0442\u044a\u0442 \u0441\u0435 \u043f\u0440\u0435\u043e\u0431\u044a\u0440\u043d\u0430', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/French revolution picture.jpg', link: './Blog_post-_French_revolution.html', date: '20.06.2024\u0433.' },
+            { title: '\u0412\u0430\u0441\u0438\u043b \u041b\u0435\u0432\u0441\u043a\u0438: \u0416\u0438\u0432\u043e\u0442 \u0438 \u0418\u0434\u0435\u0438', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/\u0411\u0430\u043d\u0435\u0440 - \u0412\u0430\u0441\u0438\u043b \u041b\u0435\u0432\u0441\u043a\u0438.jpg', link: './blog-post-Vasil-Levski.html', date: '21.02.2026\u0433.' },
+            { title: '\u041a\u0430\u0440\u043b \u0412\u0435\u043b\u0438\u043a\u0438: \u0418\u043c\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u044a\u0442, \u043a\u043e\u0439\u0442\u043e \u043f\u0440\u043e\u043c\u0435\u043d\u0438 \u0415\u0432\u0440\u043e\u043f\u0430', category: '\u0418\u0441\u0442\u043e\u0440\u0438\u044f', image: 'images/posts/Carl Great- banner.jfif', link: './blog-post-bg_Carl_Great.html', date: '11.06.2026\u0433.' },
+        ];
+        container.innerHTML = fallback.map(p => recPostHTML(p.title, p.category, p.image, p.link, p.date)).join('');
+        return;
+    }
+
+    container.innerHTML = approved.map(p => {
+        const title = p.title || p.bg?.title || 'Without title';
+        const image = p.image || 'images/posts/default.jpg';
+        const link = p.slug ? 'post.html?slug=' + p.slug : '#';
+        return recPostHTML(title, p.category || 'Post', image, link, p.date || '');
+    }).join('');
+
+    loadCategories(blogs);
+}
+
+function recPostHTML(title, category, image, link, date) {
+    return '<a class="rec-post" href="' + link + '">' +
+        '<img src="' + image + '" alt="' + title + '" onerror="this.style.background=\'#e8e0d0\';this.removeAttribute(\'src\')">' +
+        '<div class="rec-post-info">' +
+        '<div class="rec-post-cat">' + category + '</div>' +
+        '<div class="rec-post-title">' + title + '</div>' +
+        '<div class="rec-post-date">' + date + '</div>' +
+        '</div></a>';
+}
+
+function loadCategories(blogs) {
+    const cats = [...new Set(blogs.filter(b => b.status === 'approved').map(b => b.category).filter(Boolean))];
+    const container = document.getElementById('categories-block');
+    if (cats.length === 0) {
+        container.innerHTML = '<span style="font-size:13px;color:var(--muted);font-style:italic;">\u041d\u044f\u043c\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438.</span>';
+        return;
+    }
+    container.innerHTML = cats.map(c =>
+        '<a href="index.html" style="background:var(--cream);border:1px solid var(--border);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:0.5px;transition:all 0.2s;" onmouseover="this.style.background=\'var(--red)\';this.style.color=\'#fff\'" onmouseout="this.style.background=\'var(--cream)\';this.style.color=\'var(--ink)\'">#' + c + '</a>'
+    ).join('');
+}
+
+// ── ПРЕВОД ── (обработва се централно от navbar.js)
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadRecommended();
+});
+</script>
+
+</body>
+</html>
